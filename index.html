@@ -1445,30 +1445,6 @@
           `;
         }
 
-        // File Quick Look & CAD Inspector
-        const wherePath = (PATH_MAP[node.id] || [])
-          .slice(0, -1)
-          .map(pid => NODE_MAP[pid]?.name)
-          .filter(Boolean)
-          .join(" › ");
-
-        const sliderHTML = node.interactiveParam ? `
-          <div class="mt-2.5 pt-2.5 border-t border-white/[0.08] flex items-center justify-between gap-3">
-            <label for="inspector-param-slider" class="font-mono-tech text-[10.5px] uppercase text-white/50 shrink-0">
-              ${node.interactiveParam.label}: <strong id="inspector-param-readout" class="text-[#4DA3FF]">${state.interactiveValues[node.id]}${node.interactiveParam.unit}</strong>
-            </label>
-            <input id="inspector-param-slider" type="range"
-              min="${node.interactiveParam.min}" max="${node.interactiveParam.max}" value="${state.interactiveValues[node.id]}"
-              class="w-32 accent-[#0A60FF] cursor-pointer" />
-          </div>
-        ` : "";
-
-        return `
-          <div class="flex-1 flex flex-col min-w-0 overflow-y-auto mac-scroll bg-[#18181A] p-4">
-            <!-- Architectural / Real Media Viewport -->
-            <div class="w-full aspect-[16/9] max-h-[215px] rounded-xl border border-white/[0.1] overflow-hidden bg-[#121316] shrink-0">
-              <div id="inspector-svg-container" class="w-full h-full">
-                ${buildAssetViewportHTML(node, false, "inspector-media-slot")}
         // File Quick Look & Metadata Inspector
         const wherePath = (PATH_MAP[node.id] || [])
           .slice(0, -1)
