@@ -65,15 +65,17 @@
       position: relative;
       width: 100vw;
       height: 100vh;
+      height: 100dvh;
       background-color: #000000;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 0;
       overflow: hidden;
     }
 
     #desktop-logo-wallpaper {
+      display: none;
       position: fixed;
       top: 50%;
       left: 50%;
@@ -89,24 +91,44 @@
     #window-finder {
       position: relative;
       z-index: 10;
-      width: min(1140px, 92vw);
-      height: min(690px, 88vh);
-      background: linear-gradient(180deg, #222225 0%, #1B1B1D 100%);
-      border-radius: 20px;
-      border: 1px solid rgba(255, 255, 255, 0.13);
-      box-shadow:
-        0 36px 100px rgba(0, 0, 0, 0.95),
-        inset 0 1px 0 rgba(255, 255, 255, 0.16),
-        inset 0 0 0 0.5px rgba(255, 255, 255, 0.06);
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      background: #000000;
+      border-radius: 0;
+      border: none;
+      box-shadow: none;
       display: flex;
       flex-direction: column;
       overflow: hidden;
       transition: width 0.24s cubic-bezier(0.16, 1, 0.3, 1), height 0.24s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    #window-finder.expanded-window {
-      width: min(1440px, 97vw);
-      height: 94vh;
+    @media (min-width: 768px) {
+      #desktop-viewport {
+        padding: 14px;
+      }
+
+      #desktop-logo-wallpaper {
+        display: block;
+      }
+
+      #window-finder {
+        width: min(1140px, 92vw);
+        height: min(690px, 88vh);
+        background: linear-gradient(180deg, #222225 0%, #1B1B1D 100%);
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        box-shadow:
+          0 36px 100px rgba(0, 0, 0, 0.95),
+          inset 0 1px 0 rgba(255, 255, 255, 0.16),
+          inset 0 0 0 0.5px rgba(255, 255, 255, 0.06);
+      }
+
+      #window-finder.expanded-window {
+        width: min(1440px, 97vw);
+        height: 94vh;
+      }
     }
 
     /* Liquid Glass Floating Toolbar Pills */
@@ -243,8 +265,91 @@
          1. CENTERED MACOS 27 FINDER WINDOW ("reSEARCH")
          ====================================================================== -->
     <section id="window-finder" aria-label="reSEARCH R&D Archive Finder">
-      <!-- Top Seamless macOS 27 Liquid Glass Toolbar (No Sidebar, Minimal Controls) -->
-      <header class="h-[54px] px-4 pt-1 flex items-center justify-between gap-3 shrink-0 bg-transparent">
+      <!-- Mobile iOS Files App Header (< 768px) -->
+      <header id="mobile-toolbar" class="flex md:hidden flex-col gap-2.5 px-4 pt-[max(12px,env(safe-area-inset-top))] pb-2.5 bg-black shrink-0 relative z-30">
+        <div class="h-[38px] flex items-center justify-between relative">
+          <!-- Left: iOS Liquid Glass Back / Forward Capsule -->
+          <div class="liquid-pill flex items-center rounded-full h-[36px] px-1">
+            <button id="btn-mobile-back" disabled title="Back"
+              class="w-8 h-8 rounded-full flex items-center justify-center text-white active:bg-white/15 disabled:opacity-30 disabled:pointer-events-none transition-colors">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button id="btn-mobile-forward" disabled title="Forward"
+              class="w-8 h-8 rounded-full flex items-center justify-center text-white active:bg-white/15 disabled:opacity-30 disabled:pointer-events-none transition-colors">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+
+          <!-- Center: Current Folder Title -->
+          <h2 id="mobile-window-title" class="absolute left-1/2 -translate-x-1/2 text-[17px] font-semibold tracking-[-0.015em] text-white truncate max-w-[52vw] text-center pointer-events-none">
+            reSEARCH
+          </h2>
+
+          <!-- Right: Circular More (...) View Switcher Button -->
+          <button id="btn-mobile-more" title="View Options" aria-haspopup="true" aria-expanded="false"
+            class="liquid-pill w-[36px] h-[36px] rounded-full flex items-center justify-center text-white active:bg-white/15 transition-colors">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="5" cy="12" r="2"/>
+              <circle cx="12" cy="12" r="2"/>
+              <circle cx="19" cy="12" r="2"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Full-Width iOS Search Capsule -->
+        <div class="relative flex items-center">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8E8E93" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"
+            class="absolute left-3.5 pointer-events-none z-10">
+            <circle cx="11" cy="11" r="7.5"/><line x1="20.5" y1="20.5" x2="16.35" y2="16.35"/>
+          </svg>
+          <input id="mobile-search-input" type="search" placeholder="Search" aria-label="Search archive"
+            class="w-full h-[38px] pl-10 pr-9 rounded-full bg-[#1C1C1E] border border-white/[0.07] text-[15px] text-white placeholder-[#8E8E93] focus:border-white/25 focus:outline-none transition-colors" />
+          <button id="btn-mobile-clear-search" title="Clear Search"
+            class="hidden absolute right-2.5 w-5 h-5 rounded-full bg-white/20 active:bg-white/30 text-white items-center justify-center text-[12px] leading-none z-10">
+            ×
+          </button>
+        </div>
+
+        <!-- iOS View Options Popover Menu (Icons / List / Folder Info) -->
+        <div id="mobile-more-menu" class="hidden absolute right-4 top-[calc(max(12px,env(safe-area-inset-top))+42px)] w-[210px] rounded-2xl bg-[#1C1C1E]/95 backdrop-blur-xl border border-white/[0.15] shadow-[0_20px_50px_rgba(0,0,0,0.9)] py-1.5 z-50 text-[15px] text-white">
+          <button data-mobile-view="icons" class="mobile-view-option w-full px-3.5 py-2.5 flex items-center justify-between active:bg-white/10">
+            <span class="flex items-center gap-2.5">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
+                <rect x="2.2" y="2.2" width="4.6" height="4.6" rx="1"/>
+                <rect x="9.2" y="2.2" width="4.6" height="4.6" rx="1"/>
+                <rect x="2.2" y="9.2" width="4.6" height="4.6" rx="1"/>
+                <rect x="9.2" y="9.2" width="4.6" height="4.6" rx="1"/>
+              </svg>
+              <span>Icons</span>
+            </span>
+            <span class="mobile-view-check text-[#0A84FF] font-semibold opacity-0">✓</span>
+          </button>
+          <div class="border-t border-white/[0.08] mx-3"></div>
+          <button data-mobile-view="list" class="mobile-view-option w-full px-3.5 py-2.5 flex items-center justify-between active:bg-white/10">
+            <span class="flex items-center gap-2.5">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <line x1="2.5" y1="4.2" x2="13.5" y2="4.2"/>
+                <line x1="2.5" y1="8" x2="13.5" y2="8"/>
+                <line x1="2.5" y1="11.8" x2="13.5" y2="11.8"/>
+              </svg>
+              <span>List</span>
+            </span>
+            <span class="mobile-view-check text-[#0A84FF] font-semibold">✓</span>
+          </button>
+          <div class="border-t border-white/[0.12] my-1"></div>
+          <button id="btn-mobile-folder-info" class="w-full px-3.5 py-2.5 flex items-center justify-between active:bg-white/10 text-white/90">
+            <span class="flex items-center gap-2.5">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+              </svg>
+              <span>Folder Info</span>
+            </span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Top Seamless macOS 27 Liquid Glass Toolbar (Desktop >= 768px) -->
+      <header id="desktop-toolbar" class="hidden md:flex h-[54px] px-4 pt-1 items-center justify-between gap-3 shrink-0 bg-transparent">
         <!-- Left: Traffic Lights + Back/Forward Glass Pill + Active Folder Title -->
         <div class="flex items-center gap-3.5 min-w-0">
           <div class="traffic-lights pl-0.5">
@@ -328,12 +433,12 @@
       </header>
 
       <!-- Main Finder Workspace (Miller Columns / List / Icon Grid) -->
-      <main id="finder-content-area" class="flex-1 flex min-w-0 min-h-0 overflow-hidden bg-transparent">
+      <main id="finder-content-area" class="flex-1 flex min-w-0 min-h-0 overflow-hidden bg-black md:bg-transparent">
         <!-- Rendered dynamically via JS -->
       </main>
 
-      <!-- Bottom Two-Tier macOS Finder Path Bar & Status Bar -->
-      <footer class="shrink-0 bg-[#1A1A1C] border-t border-white/[0.085] select-none">
+      <!-- Bottom Two-Tier macOS Finder Path Bar & Status Bar (Desktop >= 768px) -->
+      <footer class="hidden md:block shrink-0 bg-[#1A1A1C] border-t border-white/[0.085] select-none">
         <!-- Tier 1: Interactive Path Bar -->
         <div class="h-[26px] px-3.5 flex items-center border-b border-white/[0.065]">
           <nav id="finder-breadcrumb" aria-label="Path Bar" class="flex items-center gap-1.5 min-w-0 overflow-x-auto whitespace-nowrap text-[11.5px] text-white/75">
@@ -351,35 +456,61 @@
     </section>
 
     <!-- ======================================================================
-         2. SPACEBAR / DOUBLE-CLICK QUICK LOOK MODAL OVERLAY (DARK LIQUID GLASS)
+         2. SPACEBAR / DOUBLE-CLICK QUICK LOOK MODAL OVERLAY (NO BACKGROUND BLUR)
          ====================================================================== -->
-    <div id="quicklook-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md">
-      <div class="w-full max-w-[920px] h-[86vh] max-h-[640px] bg-[#1D1D1F] rounded-[18px] border border-white/15 shadow-[0_32px_90px_rgba(0,0,0,0.95),inset_0_1px_0_rgba(255,255,255,0.14)] flex flex-col overflow-hidden text-[#F2F2F7]">
+    <div id="quicklook-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-0 md:p-6 bg-transparent">
+      <div class="w-full h-full md:max-w-[920px] md:h-[86vh] md:max-h-[640px] bg-[#141416] md:bg-[#1D1D1F] md:rounded-[18px] md:border md:border-white/15 md:shadow-[0_28px_80px_rgba(0,0,0,0.88),inset_0_1px_0_rgba(255,255,255,0.14)] flex flex-col overflow-hidden text-[#F2F2F7]">
         <!-- Modal Header -->
-        <div class="h-[46px] bg-[#222225] border-b border-white/[0.09] px-4 flex items-center justify-between gap-2 shrink-0">
-          <div class="flex items-center gap-3 min-w-0">
-            <div class="traffic-lights">
+        <div class="h-[52px] md:h-[46px] pt-[env(safe-area-inset-top)] md:pt-0 bg-[#1C1C1E] md:bg-[#222225] border-b border-white/[0.09] px-3.5 md:px-4 flex items-center justify-between gap-2 shrink-0">
+          <div class="flex items-center gap-2.5 md:gap-3 min-w-0">
+            <!-- Mobile Done / Back Pill -->
+            <button id="btn-ql-mobile-done" class="md:hidden inline-flex items-center gap-1 text-[#0A84FF] font-medium text-[15px] pr-1 shrink-0">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              <span>Done</span>
+            </button>
+            <!-- Desktop Traffic Light Close -->
+            <div class="traffic-lights hidden md:inline-flex">
               <button id="btn-ql-close" class="traffic-btn traffic-close" title="Close Quick Look (Esc)">
                 <svg width="6" height="6" viewBox="0 0 8 8" stroke="#4D0000" stroke-width="1.5" stroke-linecap="round"><line x1="1.5" y1="1.5" x2="6.5" y2="6.5"/><line x1="6.5" y1="1.5" x2="1.5" y2="6.5"/></svg>
               </button>
             </div>
-            <span id="ql-window-title" class="text-[12.5px] font-semibold text-white/90 truncate">
+            <span id="ql-window-title" class="text-[14px] md:text-[12.5px] font-semibold text-white/95 truncate">
               Quick Look
             </span>
           </div>
 
           <div class="flex items-center gap-2 shrink-0">
             <div class="liquid-pill flex items-center rounded-full p-0.5">
-              <button id="btn-ql-prev" title="Previous File (←)" class="px-2.5 py-0.5 rounded-full hover:bg-white/10 text-[11px] text-white/85">‹ Prev</button>
-              <button id="btn-ql-next" title="Next File (→)" class="px-2.5 py-0.5 rounded-full hover:bg-white/10 text-[11px] text-white/85">Next ›</button>
+              <button id="btn-ql-prev" title="Previous File (←)" class="px-2.5 py-1 md:py-0.5 rounded-full hover:bg-white/10 active:bg-white/15 text-[12px] md:text-[11px] text-white/85">‹ Prev</button>
+              <button id="btn-ql-next" title="Next File (→)" class="px-2.5 py-1 md:py-0.5 rounded-full hover:bg-white/10 active:bg-white/15 text-[12px] md:text-[11px] text-white/85">Next ›</button>
             </div>
           </div>
         </div>
 
         <!-- Modal Split Body -->
-        <div id="ql-window-body" class="flex-1 flex flex-col md:flex-row min-h-0 overflow-hidden bg-[#19191B]">
+        <div id="ql-window-body" class="flex-1 flex flex-col md:flex-row min-h-0 overflow-hidden bg-black md:bg-[#19191B]">
           <!-- Populated dynamically -->
         </div>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         2B. MOBILE FOLDER INFO SHEET (< 768px)
+         ====================================================================== -->
+    <div id="mobile-info-modal" class="fixed inset-0 z-50 hidden items-end justify-center bg-black/50 md:hidden">
+      <div class="w-full rounded-t-3xl bg-[#1C1C1E] border-t border-white/15 p-5 pb-[max(24px,env(safe-area-inset-bottom))] text-white shadow-2xl">
+        <div class="w-10 h-1 rounded-full bg-white/25 mx-auto mb-4"></div>
+        <div class="flex items-center justify-between gap-3 mb-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div id="mobile-info-icon"></div>
+            <div class="min-w-0">
+              <h3 id="mobile-info-title" class="text-[17px] font-semibold truncate">reSEARCH</h3>
+              <p id="mobile-info-subtitle" class="text-[13px] text-[#8E8E93]">Folder · 10 items</p>
+            </div>
+          </div>
+          <button id="btn-mobile-info-close" class="px-3.5 py-1.5 rounded-full bg-white/10 text-[14px] font-medium text-white">Done</button>
+        </div>
+        <p id="mobile-info-notes" class="text-[14px] leading-relaxed text-white/80 pt-2 border-t border-white/10 selectable-text"></p>
       </div>
     </div>
 
@@ -1037,7 +1168,7 @@
           type: "folder",
           created: "2022-09-15",
           modified: "2025-03-13",
-          notes: "Complete reSEARCH R&D directory archive spanning Bench, Chair, Coffee table, Launch booth, Meetings, Merch, Multitool, Tag, and Workshops.",
+          notes: "Complete reSEARCH R&D directory archive spanning Bench, Chair, Coffee table, Launch booth, Meetings, Merch, Multitool, Tag, Team, and Workshops.",
           children: []
         };
 
@@ -1126,199 +1257,75 @@
 
       indexTree(ARCHIVE_TREE);
 
-      const DEFAULT_SELECTED_ID = NODE_MAP["file:Bench/Models/export24.png"]
-        ? "file:Bench/Models/export24.png"
-        : (ALL_FILES[0]?.id || "root");
+      function isMobileViewport() {
+        return window.innerWidth < 768;
+      }
+
+      const INITIAL_IS_MOBILE = isMobileViewport();
+      const DEFAULT_SELECTED_ID = INITIAL_IS_MOBILE
+        ? "root"
+        : (NODE_MAP["file:Bench/Models/export24.png"]
+            ? "file:Bench/Models/export24.png"
+            : (ALL_FILES[0]?.id || "root"));
 
       const INITIAL_FOLDER_HISTORY = (PATH_MAP[DEFAULT_SELECTED_ID] || ["root"])
         .filter(id => NODE_MAP[id]?.type === "folder");
 
       const state = {
         selectedNodeId: DEFAULT_SELECTED_ID,
-        viewMode: "columns",          // 'columns' | 'list' | 'icons'
+        viewMode: "columns",          // Desktop: 'columns' | 'list' | 'icons'
+        mobileViewMode: "list",       // Mobile: 'list' | 'icons' (no columns)
         searchQuery: "",
         folderHistory: INITIAL_FOLDER_HISTORY.length ? INITIAL_FOLDER_HISTORY : ["root"],
-        folderHistoryIndex: Math.max(0, INITIAL_FOLDER_HISTORY.length - 1)
+        folderHistoryIndex: Math.max(0, INITIAL_FOLDER_HISTORY.length - 1),
+        wasMobile: INITIAL_IS_MOBILE
       };
+
+      function formatMobileDate(isoDate) {
+        if (!isoDate) return "";
+        const m = isoDate.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        return m ? `${m[3]}.${m[2]}.${m[1]}` : isoDate;
+      }
 
       function getSelectedPathIds() {
         return PATH_MAP[state.selectedNodeId] || ["root"];
       }
 
       function getCurrentFolderNode() {
-        const pathIds = getSelectedPathIds();
-        for (let i = pathIds.length - 1; i >= 0; i--) {
-          const n = NODE_MAP[pathIds[i]];
-          if (n && n.type === "folder") return n;
-        }
-        return ARCHIVE_TREE;
+        const selected = NODE_MAP[state.selectedNodeId] || ARCHIVE_TREE;
+        if (selected.type === "folder") return selected;
+        return NODE_MAP[PARENT_MAP[selected.id]] || ARCHIVE_TREE;
       }
 
       /* ======================================================================
-         4. GITHUB PAGES REAL-ASSET LOADER (NO VECTOR PLACEHOLDERS)
-         ====================================================================== */
-      const REPO_ASSET_CACHE = new Map();
-
-      function getRepoFileUrl(relPath) {
-        if (!relPath) return "";
-        const encoded = relPath.split("/").map(seg => encodeURIComponent(seg)).join("/");
-        return `./reSEARCH/${encoded}`;
-      }
-
-      function probeRepoFile(relPath, onAvailable) {
-        if (!relPath || !window.location.protocol.startsWith("http")) return;
-        const url = getRepoFileUrl(relPath);
-        if (REPO_ASSET_CACHE.has(url)) {
-          if (REPO_ASSET_CACHE.get(url)) onAvailable(url);
-          return;
-        }
-        fetch(url, { method: "HEAD" })
-          .then(res => {
-            const exists = Boolean(res && res.ok);
-            REPO_ASSET_CACHE.set(url, exists);
-            if (exists) onAvailable(url);
-          })
-          .catch(() => {
-            REPO_ASSET_CACHE.set(url, false);
-          });
-      }
-
-      function buildAssetViewportHTML(file, slotId = "viewport") {
-        const url = getRepoFileUrl(file.relPath);
-        const imageExts = ["JPG", "JPEG", "PNG", "WEBP", "GIF"];
-
-        if (imageExts.includes(file.ext)) {
-          return `
-            <div class="w-full h-full relative flex items-center justify-center bg-[#121316]">
-              <img src="${url}" alt="${file.name}" loading="lazy"
-                class="w-full h-full object-contain"
-                onerror="this.style.display='none';" />
-            </div>
-          `;
-        }
-
-        if (file.ext === "MP4") {
-          return `
-            <div class="w-full h-full relative flex items-center justify-center bg-black">
-              <video src="${url}" controls playsinline preload="metadata"
-                class="w-full h-full object-contain"
-                onerror="this.style.display='none';"></video>
-            </div>
-          `;
-        }
-
-        return `
-          <div id="${slotId}" class="w-full h-full flex flex-col items-center justify-center bg-[#121316] p-4 text-center">
-            ${getFileIconSVG(file.ext, 42)}
-            <div class="mt-2 text-[11.5px] font-medium text-white/75 truncate max-w-[90%]">${file.name}</div>
-            <div class="font-mono-tech text-[10px] text-white/40 mt-0.5">${file.kind}</div>
-          </div>
-        `;
-      }
-
-      /* ======================================================================
-         5. FILE & FOLDER ICON SVGS (AUTHENTIC MACOS BLUE TWO-TONE FOLDERS)
-         ====================================================================== */
-      function getFileIconSVG(ext, size = 16) {
-        const badgeColors = {
-          DWG: "#0A60FF",
-          DXF: "#0284C7",
-          STEP: "#0D9488",
-          "3DM": "#7C3AED",
-          BLEND: "#EA580C",
-          BLEND1: "#9A3412",
-          SKP: "#2563EB",
-          SKB: "#1D4ED8",
-          OBJ: "#0D9488",
-          MTL: "#475569",
-          STL: "#0891B2",
-          DAE: "#4F46E5",
-          "3DS": "#6366F1",
-          AI: "#D97706",
-          PSD: "#2563EB",
-          INDD: "#DB2777",
-          PDF: "#DC2626",
-          JPG: "#059669",
-          JPEG: "#059669",
-          PNG: "#10B981",
-          WEBP: "#0D9488",
-          GIF: "#8B5CF6",
-          MP4: "#4F46E5",
-          OTF: "#3F3F46",
-          VP3: "#B45309",
-          SAF: "#B45309",
-          BMP: "#65A30D",
-          DOCX: "#2563EB",
-          ZIP: "#52525B",
-          BAK: "#71717A",
-          ERR: "#DC2626",
-          LOG: "#52525B",
-          TXT: "#52525B"
-        };
-        const color = badgeColors[ext] || "#52525B";
-        const label = ext.length > 5 ? ext.slice(0, 5) : ext;
-        return `
-          <svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" class="shrink-0">
-            <path d="M5 2.5H14.5L19 7V21.5H5V2.5Z" fill="#F4F4F6" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
-            <path d="M14.5 2.5V7H19" fill="#D4D4D8" stroke="rgba(0,0,0,0.18)" stroke-width="0.9"/>
-            <rect x="6" y="13.5" width="12" height="6" rx="1.2" fill="${color}"/>
-            <text x="12" y="17.8" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="4.1" font-weight="bold">${label}</text>
-          </svg>
-        `;
-      }
-
-      function getMiniFolderSVG(isSelected = false, size = 16) {
-        const h = Math.round(size * 0.82);
-        const uid = isSelected ? "sel" : "std";
-        return `
-          <svg width="${size}" height="${h}" viewBox="0 0 22 18" fill="none" class="shrink-0">
-            <defs>
-              <linearGradient id="mac-folder-body-${uid}" x1="0" y1="3" x2="0" y2="17" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="${isSelected ? "#7CC4FF" : "#67B7FF"}"/>
-                <stop offset="100%" stop-color="${isSelected ? "#439BFF" : "#2D8CFF"}"/>
-              </linearGradient>
-            </defs>
-            <path d="M1.2 3.2C1.2 2.1 2.1 1.2 3.2 1.2H8.1L9.9 3.3H18.8C19.9 3.3 20.8 4.2 20.8 5.3V14.8C20.8 15.9 19.9 16.8 18.8 16.8H3.2C2.1 16.8 1.2 15.9 1.2 14.8V3.2Z"
-              fill="${isSelected ? "#499DF8" : "#2A7CE2"}"/>
-            <rect x="1.2" y="4.3" width="19.6" height="12.5" rx="2" fill="url(#mac-folder-body-${uid})"
-              stroke="${isSelected ? "rgba(255,255,255,0.45)" : "rgba(255,255,255,0.16)"}" stroke-width="0.6"/>
-          </svg>
-        `;
-      }
-
-      /* ======================================================================
-         6. SUBTLE ARCHITECTURAL TOAST
+         4. TOAST NOTIFICATION & NAVIGATION HELPERS
          ====================================================================== */
       let toastTimer = null;
-      function showToast(message) {
-        const toast = document.getElementById("os-toast");
-        const textEl = document.getElementById("os-toast-text");
-        if (!toast || !textEl) return;
-        textEl.textContent = message;
-        toast.classList.remove("opacity-0");
-        toast.classList.add("opacity-100");
-        if (toastTimer) clearTimeout(toastTimer);
+
+      function showToast(msg) {
+        const toastEl = document.getElementById("os-toast");
+        const toastText = document.getElementById("os-toast-text");
+        if (!toastEl || !toastText) return;
+        toastText.textContent = msg;
+        toastEl.classList.remove("opacity-0");
+        toastEl.classList.add("opacity-100");
+        clearTimeout(toastTimer);
         toastTimer = setTimeout(() => {
-          toast.classList.remove("opacity-100");
-          toast.classList.add("opacity-0");
-        }, 1800);
+          toastEl.classList.remove("opacity-100");
+          toastEl.classList.add("opacity-0");
+        }, 2000);
       }
 
-      /* ======================================================================
-         7. SELECTION, FOLDER-ONLY HISTORY & LIVE ARCHIVE SEARCH
-         ====================================================================== */
       function selectNode(nodeId, pushHistory = true) {
-        const node = NODE_MAP[nodeId];
-        if (!node) return;
+        if (!NODE_MAP[nodeId]) return;
+        const prevFolderId = getCurrentFolderNode().id;
         state.selectedNodeId = nodeId;
-        if (pushHistory) {
-          const targetFolderId = node.type === "folder" ? node.id : (PARENT_MAP[node.id] || "root");
-          const currentFolderAtIdx = state.folderHistory[state.folderHistoryIndex];
-          if (currentFolderAtIdx !== targetFolderId) {
-            state.folderHistory = state.folderHistory.slice(0, state.folderHistoryIndex + 1);
-            state.folderHistory.push(targetFolderId);
-            state.folderHistoryIndex = state.folderHistory.length - 1;
-          }
+        const nextFolderId = getCurrentFolderNode().id;
+
+        if (pushHistory && nextFolderId !== prevFolderId) {
+          state.folderHistory = state.folderHistory.slice(0, state.folderHistoryIndex + 1);
+          state.folderHistory.push(nextFolderId);
+          state.folderHistoryIndex = state.folderHistory.length - 1;
         }
         renderFinder();
       }
@@ -1344,217 +1351,475 @@
         }
       });
 
+      function navigateMobileBack() {
+        if (state.folderHistoryIndex > 0) {
+          state.folderHistoryIndex -= 1;
+          selectNode(state.folderHistory[state.folderHistoryIndex], false);
+          return;
+        }
+        const currentFolder = getCurrentFolderNode();
+        const parentId = PARENT_MAP[currentFolder.id];
+        if (parentId) {
+          selectNode(parentId, true);
+        }
+      }
+
+      function navigateMobileForward() {
+        if (state.folderHistoryIndex < state.folderHistory.length - 1) {
+          state.folderHistoryIndex += 1;
+          selectNode(state.folderHistory[state.folderHistoryIndex], false);
+        }
+      }
+
+      document.getElementById("btn-mobile-back").addEventListener("click", navigateMobileBack);
+      document.getElementById("btn-mobile-forward").addEventListener("click", navigateMobileForward);
+
       function searchArchiveNodes(query) {
         const q = query.trim().toLowerCase();
         if (!q) return [];
-        const terms = q.split(/\s+/).filter(Boolean);
-        const matches = [];
-
-        Object.values(NODE_MAP).forEach(node => {
-          if (node.id === "root") return;
-          const pathNames = (PATH_MAP[node.id] || [])
-            .map(pid => NODE_MAP[pid]?.name || "")
-            .join(" ");
-          const haystack = `${node.name} ${node.ext || ""} ${node.kind || ""} ${node.material || ""} ${node.notes || ""} ${pathNames}`.toLowerCase();
-          const allMatch = terms.every(t => haystack.includes(t));
-          if (allMatch) {
-            matches.push(node);
-          }
+        return Object.values(NODE_MAP).filter(node => {
+          if (node.id === "root") return false;
+          const haystack = [
+            node.name,
+            node.relPath || "",
+            node.ext || "",
+            node.kind || "",
+            node.material || "",
+            node.notes || ""
+          ].join(" ").toLowerCase();
+          return haystack.includes(q);
         });
-
-        matches.sort((a, b) => {
-          const aExact = a.name.toLowerCase().includes(q) ? 0 : 1;
-          const bExact = b.name.toLowerCase().includes(q) ? 0 : 1;
-          if (aExact !== bExact) return aExact - bExact;
-          if (a.type !== b.type) return a.type === "folder" ? -1 : 1;
-          return a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" });
-        });
-
-        return matches.slice(0, 120);
       }
 
       /* ======================================================================
-         8. RIGHT-HAND MACOS QUICK LOOK / INSPECTOR PANE
+         5. MACOS FOLDER / FILE ICONS & GITHUB ASSET LOADER
+         ====================================================================== */
+      function getMiniFolderSVG(isSelected = false, size = 16) {
+        const backFill = isSelected ? "#7CC4FA" : "#409CFF";
+        const frontFill = isSelected ? "#B4DFFF" : "#64B5F6";
+        return `
+          <svg width="${size}" height="${size}" viewBox="0 0 20 18" fill="none" class="shrink-0">
+            <path d="M1.5 3.5C1.5 2.4 2.4 1.5 3.5 1.5H7.6L9.4 3.5H16.5C17.6 3.5 18.5 4.4 18.5 5.5V6.5H1.5V3.5Z" fill="${backFill}"/>
+            <rect x="1.5" y="5" width="17" height="11.5" rx="2.2" fill="${frontFill}"/>
+            <path d="M1.5 7.2C1.5 6.0 2.4 5.1 3.6 5.1H16.4C17.6 5.1 18.5 6.0 18.5 7.2" stroke="rgba(255,255,255,0.35)" stroke-width="0.75"/>
+          </svg>
+        `;
+      }
+
+      function getFileIconSVG(ext = "FILE", size = 16) {
+        const e = (ext || "FILE").toUpperCase();
+        let badgeColor = "#8E8E93";
+        if (["JPG", "JPEG", "PNG", "WEBP", "GIF"].includes(e)) badgeColor = "#30D158";
+        else if (e === "PDF") badgeColor = "#FF453A";
+        else if (e === "MP4") badgeColor = "#BF5AF2";
+        else if (["AI", "PSD", "INDD"].includes(e)) badgeColor = "#FF9F0A";
+        else if (["DWG", "DXF", "BLEND", "SKP"].includes(e)) badgeColor = "#0A84FF";
+
+        const label = e.slice(0, 4);
+        return `
+          <svg width="${size}" height="${size}" viewBox="0 0 20 22" fill="none" class="shrink-0">
+            <path d="M3 2.5C3 1.67 3.67 1 4.5 1H12.2L17 5.8V19.5C17 20.33 16.33 21 15.5 21H4.5C3.67 21 3 20.33 3 19.5V2.5Z" fill="#2C2C30" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+            <path d="M12 1V5.5C12 5.78 12.22 6 12.5 6H17" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+            <rect x="4.5" y="12.5" width="11" height="6" rx="1.4" fill="${badgeColor}"/>
+            <text x="10" y="16.8" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="700" font-size="4.4" letter-spacing="0.02em">${label}</text>
+          </svg>
+        `;
+      }
+
+      function getRepoFileUrl(relPath) {
+        if (!relPath) return "";
+        const encoded = relPath
+          .split("/")
+          .map(seg => encodeURIComponent(seg))
+          .join("/");
+        return `./reSEARCH/${encoded}`;
+      }
+
+      const PROBE_CACHE = {};
+
+      function probeRepoFile(relPath, onAvailable) {
+        if (!relPath) return;
+        const url = getRepoFileUrl(relPath);
+        if (PROBE_CACHE[url] === true) {
+          onAvailable(url);
+          return;
+        }
+        if (PROBE_CACHE[url] === false) {
+          return;
+        }
+        fetch(url, { method: "HEAD" })
+          .then(res => {
+            PROBE_CACHE[url] = res.ok;
+            if (res.ok) onAvailable(url);
+          })
+          .catch(() => {
+            PROBE_CACHE[url] = false;
+          });
+      }
+
+      function buildAssetViewportHTML(item, slotId) {
+        const url = getRepoFileUrl(item.relPath);
+        const ext = (item.ext || "").toUpperCase();
+        const imageExts = ["JPG", "JPEG", "PNG", "WEBP", "GIF"];
+
+        if (imageExts.includes(ext)) {
+          return `
+            <div id="${slotId}" class="w-full h-full flex items-center justify-center bg-[#121316] overflow-hidden relative">
+              <img src="${url}" alt="${escapeAttr(item.name)}" loading="lazy"
+                data-ext="${escapeAttr(ext)}"
+                data-name="${escapeAttr(item.name)}"
+                data-kind="${escapeAttr(item.kind)}"
+                data-size="${escapeAttr(item.size)}"
+                class="w-full h-full object-contain"
+                onerror="window.handleArchiveImgFallback(this)" />
+            </div>
+          `;
+        }
+
+        if (ext === "MP4") {
+          return `
+            <div id="${slotId}" class="w-full h-full flex items-center justify-center bg-black overflow-hidden">
+              <video src="${url}" controls playsinline preload="metadata" class="w-full h-full object-contain"></video>
+            </div>
+          `;
+        }
+
+        if (ext === "PDF") {
+          return `
+            <div id="${slotId}" class="w-full h-full flex flex-col items-center justify-center p-4 text-center bg-[#121316]">
+              ${getFileIconSVG("PDF", 46)}
+              <div class="mt-2.5 text-[12px] font-medium text-white/90 break-all max-w-[260px]">${item.name}</div>
+              <div class="text-[10.5px] text-white/45 mt-0.5">${item.kind} · ${item.size}</div>
+              <a href="${url}" target="_blank" rel="noopener"
+                class="mt-3 liquid-pill px-3 py-1 rounded-full text-[11px] font-medium text-[#4DA3FF] hover:bg-white/10 transition-colors">
+                Open PDF ↗
+              </a>
+            </div>
+          `;
+        }
+
+        return `
+          <div id="${slotId}" class="w-full h-full flex flex-col items-center justify-center p-4 text-center bg-[#121316]">
+            ${getFileIconSVG(ext, 46)}
+            <div class="mt-2.5 text-[12px] font-medium text-white/90 break-all max-w-[260px]">${item.name}</div>
+            <div class="text-[10.5px] text-white/45 mt-0.5">${item.kind} · ${item.size}</div>
+          </div>
+        `;
+      }
+
+      /* ======================================================================
+         6. DESKTOP RIGHTMOST QUICK LOOK / INSPECTOR COLUMN
          ====================================================================== */
       function buildInspectorPaneHTML(node) {
         if (!node) {
           return `
-            <div class="flex-1 flex items-center justify-center p-6 text-center text-white/35 text-xs">
-              Select an item to inspect.
+            <div class="flex-1 flex items-center justify-center p-6 text-center text-[12px] text-white/40">
+              Select an item to inspect its archive metadata.
             </div>
           `;
         }
 
-        // Folder Quick Look Summary
         if (node.type === "folder") {
-          const items = node.children || [];
-          const quickItemsHTML = items.map(child => `
-            <button data-inspector-jump="${child.id}"
-              class="w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-md bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.07] text-left text-[12px] transition-colors">
-              <div class="flex items-center gap-2 min-w-0">
-                ${child.type === "folder" ? getMiniFolderSVG(false, 15) : getFileIconSVG(child.ext, 15)}
-                <span class="truncate font-medium text-white/90">${child.name}</span>
-              </div>
-              <span class="font-mono-tech text-[10px] text-white/40 shrink-0">
-                ${child.type === "folder" ? `${(child.children || []).length} items` : child.ext}
-              </span>
-            </button>
-          `).join("");
-
+          const children = node.children || [];
+          const folderCount = children.filter(c => c.type === "folder").length;
+          const fileCount = children.filter(c => c.type === "file").length;
           return `
-            <div class="flex-1 flex flex-col min-w-0 overflow-y-auto mac-scroll bg-[#18181A] p-4">
-              <!-- Folder Hero Emblem -->
-              <div class="w-full py-6 rounded-xl border border-white/[0.08] bg-[#1F1F22] flex flex-col items-center justify-center shrink-0">
-                ${getMiniFolderSVG(false, 56)}
-                <div class="mt-2.5 text-[14px] font-semibold text-white/95">${node.name}</div>
-                <div class="text-[11px] text-white/45 mt-0.5">Folder · ${items.length} item${items.length === 1 ? "" : "s"}</div>
-              </div>
+            <div class="flex-1 p-5 overflow-y-auto mac-scroll flex flex-col items-center text-center">
+              <div class="mt-4 mb-3">${getMiniFolderSVG(false, 68)}</div>
+              <h2 class="text-[14.5px] font-semibold text-white/95 break-words max-w-full">${node.name}</h2>
+              <p class="text-[11.5px] text-white/45 mt-0.5">
+                Folder · ${children.length} item${children.length === 1 ? "" : "s"}
+                ${folderCount || fileCount ? ` (${folderCount} folders, ${fileCount} files)` : ""}
+              </p>
 
-              <!-- macOS Folder Metadata -->
-              <div class="mt-3.5 py-2.5 border-y border-white/[0.08] space-y-1.5 text-[11.5px]">
-                <div class="flex justify-between gap-3">
-                  <span class="text-white/40">Kind</span>
-                  <span class="text-white/90 font-medium">Folder</span>
-                </div>
-                <div class="flex justify-between gap-3">
-                  <span class="text-white/40">Size</span>
-                  <span class="font-mono-tech text-[11px] text-white/90">${items.length} item${items.length === 1 ? "" : "s"}</span>
-                </div>
-                <div class="flex justify-between gap-3">
+              <div class="w-full mt-5 pt-4 border-t border-white/[0.08] text-left space-y-2.5 text-[11.5px]">
+                <div class="flex justify-between gap-2">
                   <span class="text-white/40">Created</span>
-                  <span class="font-mono-tech text-[11px] text-white/90">${node.created || "2022-09-15"}</span>
+                  <span class="font-mono-tech text-white/85">${node.created || "2023-07-01"}</span>
                 </div>
-                <div class="flex justify-between gap-3">
+                <div class="flex justify-between gap-2">
                   <span class="text-white/40">Modified</span>
-                  <span class="font-mono-tech text-[11px] text-white/90">${node.modified || "2025-03-13"}</span>
+                  <span class="font-mono-tech text-white/85">${node.modified || "2024-08-22"}</span>
                 </div>
-              </div>
-
-              <!-- Directory Scope Notes -->
-              <div class="pt-3">
-                <div class="text-[10.5px] font-medium text-white/40 mb-1">Directory Scope</div>
-                <p class="text-[12px] leading-relaxed text-white/75 selectable-text">${node.notes || ""}</p>
-              </div>
-
-              <!-- Quick Contents List -->
-              <div class="pt-3 mt-3 border-t border-white/[0.08]">
-                <div class="text-[10.5px] font-medium text-white/40 mb-1.5">Contents (${items.length})</div>
-                <div class="space-y-1">${quickItemsHTML}</div>
+                <div class="pt-2 border-t border-white/[0.08]">
+                  <div class="text-[10.5px] text-white/40 mb-1">Archive Scope</div>
+                  <p class="text-[12px] leading-relaxed text-white/75 selectable-text">${node.notes || ""}</p>
+                </div>
               </div>
             </div>
           `;
         }
 
-        // File Quick Look & Metadata Inspector
-        const wherePath = (PATH_MAP[node.id] || [])
-          .slice(0, -1)
-          .map(pid => NODE_MAP[pid]?.name)
-          .filter(Boolean)
-          .join(" › ");
-
+        const slotId = `inspector-media-${hashString(node.id)}`;
         return `
-          <div class="flex-1 flex flex-col min-w-0 overflow-y-auto mac-scroll bg-[#18181A] p-4">
-            <!-- Real Media Viewport -->
-            <div class="w-full aspect-[16/9] max-h-[215px] rounded-xl border border-white/[0.1] overflow-hidden bg-[#121316] shrink-0">
-              <div id="inspector-svg-container" class="w-full h-full">
-                ${buildAssetViewportHTML(node, "inspector-media-slot")}
+          <div class="flex-1 p-4 overflow-y-auto mac-scroll flex flex-col justify-between">
+            <div>
+              <div class="w-full h-[215px] rounded-xl border border-white/[0.09] overflow-hidden bg-[#121316]">
+                ${buildAssetViewportHTML(node, slotId)}
               </div>
-            </div>
 
-            <!-- File Title & Quick Look Trigger -->
-            <div class="mt-3.5 pb-3 border-b border-white/[0.08] flex items-start justify-between gap-2">
-              <div class="min-w-0">
-                <div class="font-mono-tech text-[10.5px] text-[#4DA3FF] font-semibold">${node.iteration} · ${node.ext}</div>
-                <h2 class="text-[13.5px] font-semibold text-white/95 leading-snug mt-0.5 truncate" title="${node.name}">${node.name}</h2>
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <a id="btn-inspector-raw-link" href="${getRepoFileUrl(node.relPath)}" target="_blank" rel="noopener"
-                  class="hidden liquid-pill px-2.5 py-1 rounded-full hover:bg-white/10 text-[11px] font-medium text-[#4DA3FF] transition-colors">
-                  Raw ↗
-                </a>
-                <button id="btn-inspector-quicklook"
-                  class="liquid-pill px-3 py-1 rounded-full hover:bg-white/10 text-[11px] font-medium text-white/90 transition-colors">
+              <div class="mt-3.5 flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <h2 class="text-[13.5px] font-semibold text-white/95 leading-snug break-all">${node.name}</h2>
+                  <p class="text-[11px] text-white/45 mt-0.5">${node.kind} · ${node.size}</p>
+                </div>
+                <button id="btn-inspector-ql"
+                  class="liquid-pill px-2.5 py-1 rounded-full hover:bg-white/10 text-[11px] font-medium text-white/90 shrink-0">
                   Quick Look
                 </button>
               </div>
-            </div>
 
-            <!-- Authentic macOS Finder Metadata -->
-            <div class="py-2.5 border-b border-white/[0.08] space-y-1.5 text-[11.5px]">
-              <div class="flex justify-between gap-3">
-                <span class="text-white/40 shrink-0">Kind</span>
-                <span class="text-white/90 font-medium text-right">${node.kind}</span>
+              <div class="mt-3.5 pt-3 border-t border-white/[0.08] space-y-1.5 text-[11.5px]">
+                <div class="flex justify-between gap-2">
+                  <span class="text-white/40">Created</span>
+                  <span class="font-mono-tech text-white/85">${node.created}</span>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <span class="text-white/40">Modified</span>
+                  <span class="font-mono-tech text-white/85">${node.modified}</span>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <span class="text-white/40">Dimensions</span>
+                  <span class="font-mono-tech text-white/85 text-right">${node.dimensions}</span>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <span class="text-white/40">Substrate</span>
+                  <span class="text-white/85 text-right">${node.material}</span>
+                </div>
               </div>
-              <div class="flex justify-between gap-3">
-                <span class="text-white/40 shrink-0">Size</span>
-                <span class="font-mono-tech text-[11px] text-white/90 text-right">${node.size}</span>
-              </div>
-              <div class="flex justify-between gap-3">
-                <span class="text-white/40 shrink-0">Created</span>
-                <span class="font-mono-tech text-[11px] text-white/90 text-right">${node.created}</span>
-              </div>
-              <div class="flex justify-between gap-3">
-                <span class="text-white/40 shrink-0">Modified</span>
-                <span class="font-mono-tech text-[11px] text-white/90 text-right">${node.modified}</span>
-              </div>
-              <div class="flex justify-between gap-3">
-                <span class="text-white/40 shrink-0">Where</span>
-                <span class="text-[11px] text-white/65 text-right truncate" title="${wherePath}">${wherePath}</span>
-              </div>
-              <div class="flex justify-between gap-3">
-                <span class="text-white/40 shrink-0">Dimensions</span>
-                <span class="font-mono-tech text-[11px] text-white/90 text-right">${node.dimensions}</span>
-              </div>
-              <div class="flex justify-between gap-3">
-                <span class="text-white/40 shrink-0">Material</span>
-                <span class="text-white/85 text-right">${node.material}</span>
-              </div>
-            </div>
 
-            <!-- Engineering & Process Notes -->
-            <div class="pt-3">
-              <div class="text-[10.5px] font-medium text-white/40 mb-1">Process Notes</div>
-              <p class="text-[12px] leading-relaxed text-white/75 selectable-text">
-                ${node.notesHTML || node.notes}
-              </p>
+              <div class="mt-3.5 pt-3 border-t border-white/[0.08]">
+                <div class="text-[10.5px] text-white/40 mb-1">Process Notes</div>
+                <p class="text-[12px] leading-relaxed text-white/75 selectable-text">${node.notesHTML || node.notes}</p>
+              </div>
             </div>
           </div>
         `;
       }
 
       function bindInspectorEvents(node) {
-        if (!node) return;
-
-        document.querySelectorAll("[data-inspector-jump]").forEach(btn => {
-          btn.addEventListener("click", () => {
-            const targetId = btn.getAttribute("data-inspector-jump");
-            if (targetId) selectNode(targetId);
-          });
-        });
-
-        const qlBtn = document.getElementById("btn-inspector-quicklook");
-        if (qlBtn && node.type === "file") {
+        const qlBtn = document.getElementById("btn-inspector-ql");
+        if (qlBtn && node && node.type === "file") {
           qlBtn.addEventListener("click", () => openQuickLook(node.id));
-        }
-
-        if (node.type === "file") {
-          probeRepoFile(node.relPath, (url) => {
-            const rawLink = document.getElementById("btn-inspector-raw-link");
-            if (rawLink) rawLink.classList.remove("hidden");
-            if (node.ext === "PDF") {
-              const slot = document.getElementById("inspector-media-slot");
-              if (slot) {
-                slot.innerHTML = `<iframe src="${url}#toolbar=0&navpanes=0" title="${node.name}" class="w-full h-full border-0 bg-white"></iframe>`;
-              }
-            }
-          });
         }
       }
 
       /* ======================================================================
-         9. RENDER FINDER (Top Toolbar, Recursive Miller Columns / List / Icons, Path Bar)
+         7. MOBILE iOS FILES APP RENDERER (LIST & ICONS ONLY, FULL SCREEN)
+         ====================================================================== */
+      function buildMobileItemLeadingVisual(item, mode) {
+        const isFolder = item.type === "folder";
+        const imageExts = ["JPG", "JPEG", "PNG", "WEBP", "GIF"];
+
+        if (mode === "icons") {
+          if (isFolder) {
+            return `<div class="w-[74px] h-[60px] flex items-center justify-center">${getMiniFolderSVG(false, 70)}</div>`;
+          }
+          if (imageExts.includes(item.ext)) {
+            const url = getRepoFileUrl(item.relPath);
+            return `
+              <div class="w-[68px] h-[68px] rounded-xl overflow-hidden bg-[#1C1C1E] border border-white/10 flex items-center justify-center">
+                <img src="${url}" alt="${escapeAttr(item.name)}" loading="lazy" class="w-full h-full object-cover"
+                  data-compact="1" data-icon-size="46" data-ext="${escapeAttr(item.ext)}"
+                  onerror="window.handleArchiveImgFallback(this)" />
+              </div>
+            `;
+          }
+          return `<div class="w-[68px] h-[68px] rounded-xl bg-[#1C1C1E] border border-white/10 flex items-center justify-center">${getFileIconSVG(item.ext, 44)}</div>`;
+        }
+
+        // List mode leading visual
+        if (isFolder) {
+          return `
+            <div class="flex items-center gap-2.5 shrink-0">
+              <svg width="8" height="13" viewBox="0 0 8 14" fill="none" stroke="#0A84FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="1.5 1.5 6.5 7 1.5 12.5"/>
+              </svg>
+              ${getMiniFolderSVG(false, 44)}
+            </div>
+          `;
+        }
+
+        if (imageExts.includes(item.ext)) {
+          const url = getRepoFileUrl(item.relPath);
+          return `
+            <div class="flex items-center gap-2.5 shrink-0">
+              <span class="w-[8px] shrink-0"></span>
+              <div class="w-[44px] h-[44px] rounded-lg overflow-hidden bg-[#1C1C1E] border border-white/10 flex items-center justify-center">
+                <img src="${url}" alt="${escapeAttr(item.name)}" loading="lazy" class="w-full h-full object-cover"
+                  data-compact="1" data-icon-size="30" data-ext="${escapeAttr(item.ext)}"
+                  onerror="window.handleArchiveImgFallback(this)" />
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="flex items-center gap-2.5 shrink-0">
+            <span class="w-[8px] shrink-0"></span>
+            <div class="w-[44px] h-[44px] rounded-lg bg-[#1C1C1E] border border-white/10 flex items-center justify-center">
+              ${getFileIconSVG(item.ext, 30)}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderMobileFinder() {
+        const currentFolder = getCurrentFolderNode();
+        const isSearching = Boolean(state.searchQuery.trim());
+        const items = isSearching ? searchArchiveNodes(state.searchQuery) : (currentFolder.children || []);
+
+        // Update Top iOS Header Title & Back/Forward Button States
+        const mobileTitleEl = document.getElementById("mobile-window-title");
+        mobileTitleEl.textContent = isSearching ? `“${state.searchQuery.trim()}”` : (currentFolder.name || "reSEARCH");
+
+        const canMobileBack = state.folderHistoryIndex > 0 || Boolean(PARENT_MAP[currentFolder.id]);
+        const canMobileForward = state.folderHistoryIndex < state.folderHistory.length - 1;
+        document.getElementById("btn-mobile-back").disabled = !canMobileBack;
+        document.getElementById("btn-mobile-forward").disabled = !canMobileForward;
+
+        // Sync active checkmark in '...' menu
+        document.querySelectorAll(".mobile-view-option").forEach(opt => {
+          const active = opt.getAttribute("data-mobile-view") === state.mobileViewMode;
+          const check = opt.querySelector(".mobile-view-check");
+          if (check) check.classList.toggle("opacity-0", !active);
+        });
+
+        const container = document.getElementById("finder-content-area");
+        const countLabel = `${items.length} item${items.length === 1 ? "" : "s"}`;
+
+        if (items.length === 0) {
+          container.innerHTML = `
+            <div class="flex-1 flex flex-col items-center justify-center p-8 text-center bg-black text-[#8E8E93] text-[15px]">
+              ${isSearching ? `No items match “${state.searchQuery.trim()}”.` : "This folder is empty."}
+            </div>
+          `;
+          return;
+        }
+
+        if (state.mobileViewMode === "icons") {
+          const gridHTML = items.map(item => {
+            const isFolder = item.type === "folder";
+            const childCount = isFolder ? (item.children || []).length : 0;
+            const subLabel = isFolder
+              ? `${childCount} item${childCount === 1 ? "" : "s"}`
+              : item.size;
+            return `
+              <button data-mobile-node="${item.id}"
+                class="flex flex-col items-center text-center active:opacity-70 transition-opacity select-none">
+                <div class="mb-2 flex items-center justify-center">
+                  ${buildMobileItemLeadingVisual(item, "icons")}
+                </div>
+                <div class="text-[13px] font-normal text-white leading-[1.25] line-clamp-2 break-words w-full px-0.5">
+                  ${item.name}
+                </div>
+                <div class="text-[11.5px] text-[#8E8E93] mt-0.5 truncate w-full">
+                  ${subLabel}
+                </div>
+              </button>
+            `;
+          }).join("");
+
+          container.innerHTML = `
+            <div id="mobile-scroll-body" class="flex-1 overflow-y-auto mac-scroll bg-black px-4 pt-3 pb-[max(36px,env(safe-area-inset-bottom))]">
+              <div class="grid grid-cols-3 gap-x-3.5 gap-y-6">
+                ${gridHTML}
+              </div>
+              <div class="mt-9 mb-2 text-center text-[13.5px] font-semibold text-white">
+                ${countLabel}
+              </div>
+            </div>
+          `;
+        } else {
+          // Authentic iOS Files List View
+          const rowsHTML = items.map(item => {
+            const isFolder = item.type === "folder";
+            const childCount = isFolder ? (item.children || []).length : 0;
+            const dateStr = formatMobileDate(item.modified);
+            const isTeamMember = Boolean(item.relPath && TEAM_MEMBER_PROFILES[item.relPath]);
+            const subMeta = isFolder
+              ? `${dateStr} - ${childCount} item${childCount === 1 ? "" : "s"}`
+              : isTeamMember
+                ? TEAM_MEMBER_PROFILES[item.relPath].role
+                : `${dateStr} - ${item.size}`;
+
+            return `
+              <button data-mobile-node="${item.id}"
+                class="w-full flex items-center gap-3.5 pl-4 pr-4 text-left active:bg-white/[0.08] transition-colors select-none">
+                ${buildMobileItemLeadingVisual(item, "list")}
+                <div class="flex-1 min-w-0 py-3 border-b border-white/[0.12]">
+                  <div class="text-[16px] font-normal text-white leading-snug truncate">
+                    ${item.name}
+                  </div>
+                  <div class="text-[12.5px] text-[#8E8E93] mt-0.5 truncate">
+                    ${subMeta}
+                  </div>
+                </div>
+              </button>
+            `;
+          }).join("");
+
+          container.innerHTML = `
+            <div id="mobile-scroll-body" class="flex-1 overflow-y-auto mac-scroll bg-black pb-[max(36px,env(safe-area-inset-bottom))]">
+              <div class="divide-y-0">
+                ${rowsHTML}
+              </div>
+              <div class="mt-8 mb-2 text-center text-[13.5px] font-semibold text-white">
+                ${countLabel}
+              </div>
+            </div>
+          `;
+        }
+
+        // Single-tap iOS touch behavior: tap folder -> open folder; tap file -> open Quick Look
+        container.querySelectorAll("[data-mobile-node]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const nodeId = btn.getAttribute("data-mobile-node");
+            const node = NODE_MAP[nodeId];
+            if (!node) return;
+            if (isSearching) {
+              clearSearchFilter(false);
+            }
+            if (node.type === "folder") {
+              selectNode(nodeId, true);
+            } else {
+              openQuickLook(nodeId);
+            }
+          });
+        });
+
+        // iOS Swipe-Right Gesture to Go Back to Previous Folder
+        const scrollBody = document.getElementById("mobile-scroll-body");
+        if (scrollBody) {
+          let touchStartX = 0;
+          let touchStartY = 0;
+          scrollBody.addEventListener("touchstart", (e) => {
+            if (e.touches.length === 1) {
+              touchStartX = e.touches[0].clientX;
+              touchStartY = e.touches[0].clientY;
+            }
+          }, { passive: true });
+          scrollBody.addEventListener("touchend", (e) => {
+            if (e.changedTouches.length === 1) {
+              const dx = e.changedTouches[0].clientX - touchStartX;
+              const dy = e.changedTouches[0].clientY - touchStartY;
+              if (dx > 75 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+                navigateMobileBack();
+              }
+            }
+          }, { passive: true });
+        }
+      }
+
+      /* ======================================================================
+         8. RENDER FINDER (Desktop Miller Columns / List / Icons & Mobile Files)
          ====================================================================== */
       function renderFinder() {
+        if (isMobileViewport()) {
+          renderMobileFinder();
+          return;
+        }
+
         const selectedPathIds = getSelectedPathIds();
         const selectedNode = NODE_MAP[state.selectedNodeId] || ARCHIVE_TREE;
         const currentFolder = getCurrentFolderNode();
@@ -1571,7 +1836,7 @@
         document.getElementById("btn-nav-back").disabled = state.folderHistoryIndex <= 0;
         document.getElementById("btn-nav-forward").disabled = !canGoForward;
 
-        // Top Toolbar Active Folder Title (Clean macOS Finder style)
+        // Top Toolbar Active Folder Title
         const titleEl = document.getElementById("finder-window-title");
         if (isSearching) {
           titleEl.textContent = `Searching “${state.searchQuery.trim()}”`;
@@ -1625,7 +1890,6 @@
             : `${folderItemsCount} item${folderItemsCount === 1 ? "" : "s"}, 192.19 GB available`;
         }
 
-        // Render Workspace Content
         const container = document.getElementById("finder-content-area");
 
         // --- SEARCH RESULTS VIEW ---
@@ -1727,7 +1991,6 @@
           container.innerHTML = `
             <div id="miller-columns-scroller" class="flex-1 flex min-w-0 overflow-x-auto overflow-y-hidden bg-transparent">
               ${columnsHTML}
-              <!-- Rightmost Quick Look / Inspector Column -->
               <div class="min-w-[300px] flex-1 flex overflow-hidden bg-[#18181A]">
                 ${buildInspectorPaneHTML(selectedNode)}
               </div>
@@ -1739,9 +2002,6 @@
             const node = NODE_MAP[nodeId];
             btn.addEventListener("click", () => {
               selectNode(nodeId);
-              if (window.innerWidth < 640 && node && node.type === "file") {
-                openQuickLook(nodeId);
-              }
             });
             btn.addEventListener("dblclick", () => {
               if (node && node.type === "file") {
@@ -1759,7 +2019,7 @@
             });
           }
 
-        // --- VIEW MODE 2: LIST VIEW (Name, Date Modified, Size, Kind) ---
+        // --- VIEW MODE 2: LIST VIEW ---
         } else if (state.viewMode === "list") {
           const items = currentFolder.children || [];
           const activeItem = items.find(i => i.id === state.selectedNodeId) || items[0] || currentFolder;
@@ -1849,7 +2109,7 @@
               <div data-icon-node="${item.id}"
                 class="p-2.5 rounded-xl border transition-all cursor-default flex flex-col select-none ${isSel ? "border-[#0A60FF] bg-[#0A60FF]/15 ring-1 ring-[#0A60FF]" : "border-white/[0.08] bg-[#222225] hover:border-white/20"}">
                 <div class="w-full aspect-[16/10] rounded-lg border border-white/[0.08] overflow-hidden mb-2 bg-[#121316]">
-                  ${buildAssetViewportHTML(item, `icon-slot-${item.id}`)}
+                  ${buildAssetViewportHTML(item, `icon-slot-${hashString(item.id)}`)}
                 </div>
                 <div class="flex items-center justify-between gap-1 font-mono-tech text-[10px] text-white/40">
                   <span>${item.ext}</span>
@@ -1891,7 +2151,7 @@
       }
 
       /* ======================================================================
-         10. SPACEBAR / DOUBLE-CLICK QUICK LOOK MODAL
+         9. SPACEBAR / DOUBLE-CLICK QUICK LOOK MODAL (NO BACKGROUND BLUR)
          ====================================================================== */
       const qlModal = document.getElementById("quicklook-modal");
 
@@ -1899,7 +2159,11 @@
         const file = (NODE_MAP[fileId]?.type === "file" ? NODE_MAP[fileId] : null)
           || (NODE_MAP[state.selectedNodeId]?.type === "file" ? NODE_MAP[state.selectedNodeId] : null)
           || ALL_FILES[0];
-        selectNode(file.id);
+        if (!isMobileViewport()) {
+          selectNode(file.id);
+        } else {
+          state.selectedNodeId = file.id;
+        }
         renderQuickLookContent(file);
         qlModal.classList.remove("hidden");
         qlModal.classList.add("flex");
@@ -1911,18 +2175,20 @@
       }
 
       function renderQuickLookContent(file) {
-        document.getElementById("ql-window-title").textContent = `Quick Look — ${file.name}`;
+        document.getElementById("ql-window-title").textContent = isMobileViewport()
+          ? file.name
+          : `Quick Look — ${file.name}`;
         const body = document.getElementById("ql-window-body");
         const parentFolder = NODE_MAP[PARENT_MAP[file.id]];
 
         body.innerHTML = `
-          <div class="flex-1 flex flex-col min-w-0 bg-[#121316] border-b md:border-b-0 md:border-r border-white/[0.08]">
-            <div id="ql-svg-viewport" class="flex-1 p-4 flex items-center justify-center overflow-hidden">
+          <div class="flex-1 flex flex-col min-w-0 min-h-[46%] md:min-h-0 bg-black md:bg-[#121316] border-b md:border-b-0 md:border-r border-white/[0.08]">
+            <div id="ql-svg-viewport" class="flex-1 p-3 md:p-4 flex items-center justify-center overflow-hidden">
               ${buildAssetViewportHTML(file, "ql-media-slot")}
             </div>
           </div>
 
-          <div class="w-full md:w-[300px] shrink-0 p-4 overflow-y-auto mac-scroll bg-[#1A1A1C] flex flex-col justify-between">
+          <div class="w-full md:w-[300px] max-h-[46%] md:max-h-none shrink-0 p-4 overflow-y-auto mac-scroll bg-[#141416] md:bg-[#1A1A1C] flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2">
                 <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#0A60FF]/20 border border-[#4DA3FF]/30 text-[#4DA3FF] font-mono-tech text-[11px] font-semibold">
@@ -1988,6 +2254,7 @@
       }
 
       document.getElementById("btn-ql-close").addEventListener("click", closeQuickLook);
+      document.getElementById("btn-ql-mobile-done").addEventListener("click", closeQuickLook);
       qlModal.addEventListener("click", (e) => {
         if (e.target === qlModal) closeQuickLook();
       });
@@ -1997,143 +2264,272 @@
         const nextIdx = (idx + delta + ALL_FILES.length) % ALL_FILES.length;
         const nextFile = ALL_FILES[nextIdx];
         clearSearchFilter(false);
-        selectNode(nextFile.id);
+        if (!isMobileViewport()) {
+          selectNode(nextFile.id);
+        } else {
+          state.selectedNodeId = nextFile.id;
+        }
         renderQuickLookContent(nextFile);
       }
 
       document.getElementById("btn-ql-prev").addEventListener("click", () => stepQuickLook(-1));
       document.getElementById("btn-ql-next").addEventListener("click", () => stepQuickLook(1));
 
+      // Horizontal swipe inside Quick Look on touch screens to step Next/Prev
+      let qlTouchStartX = 0;
+      let qlTouchStartY = 0;
+      qlModal.addEventListener("touchstart", (e) => {
+        if (e.touches.length === 1) {
+          qlTouchStartX = e.touches[0].clientX;
+          qlTouchStartY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+      qlModal.addEventListener("touchend", (e) => {
+        if (e.changedTouches.length === 1) {
+          const dx = e.changedTouches[0].clientX - qlTouchStartX;
+          const dy = e.changedTouches[0].clientY - qlTouchStartY;
+          if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+            stepQuickLook(dx < 0 ? 1 : -1);
+          }
+        }
+      }, { passive: true });
+
       /* ======================================================================
-         11. TOOLBAR CONTROLS, LIVE SEARCH & KEYBOARD SHORTCUTS
+         10. TOOLBAR CONTROLS, LIVE SEARCH & KEYBOARD SHORTCUTS
          ====================================================================== */
       const searchInput = document.getElementById("finder-search-input");
       const clearSearchBtn = document.getElementById("btn-clear-search");
+      const mobileSearchInput = document.getElementById("mobile-search-input");
+      const mobileClearSearchBtn = document.getElementById("btn-mobile-clear-search");
 
       function clearSearchFilter(rerender = true) {
         state.searchQuery = "";
-        searchInput.value = "";
-        clearSearchBtn.classList.add("hidden");
-        clearSearchBtn.classList.remove("flex");
-        if (rerender) renderFinder();
-      }
-
-      searchInput.addEventListener("input", (e) => {
-        state.searchQuery = e.target.value;
-        if (state.searchQuery.trim()) {
-          clearSearchBtn.classList.remove("hidden");
-          clearSearchBtn.classList.add("flex");
-        } else {
+        if (searchInput) searchInput.value = "";
+        if (clearSearchBtn) {
           clearSearchBtn.classList.add("hidden");
           clearSearchBtn.classList.remove("flex");
         }
+        if (mobileSearchInput) mobileSearchInput.value = "";
+        if (mobileClearSearchBtn) {
+          mobileClearSearchBtn.classList.add("hidden");
+          mobileClearSearchBtn.classList.remove("flex");
+        }
+        if (rerender) renderFinder();
+      }
+
+      function handleSearchInput(val) {
+        state.searchQuery = val;
+        if (searchInput && searchInput.value !== val) searchInput.value = val;
+        if (mobileSearchInput && mobileSearchInput.value !== val) mobileSearchInput.value = val;
+        const hasText = Boolean(val.trim());
+        [clearSearchBtn, mobileClearSearchBtn].forEach(btn => {
+          if (!btn) return;
+          btn.classList.toggle("hidden", !hasText);
+          btn.classList.toggle("flex", hasText);
+        });
         renderFinder();
+      }
+
+      searchInput.addEventListener("input", (e) => handleSearchInput(e.target.value));
+      clearSearchBtn.addEventListener("click", () => clearSearchFilter(true));
+      mobileSearchInput.addEventListener("input", (e) => handleSearchInput(e.target.value));
+      mobileClearSearchBtn.addEventListener("click", () => clearSearchFilter(true));
+
+      // Mobile '...' More Menu & Folder Info Sheet
+      const mobileMoreBtn = document.getElementById("btn-mobile-more");
+      const mobileMoreMenu = document.getElementById("mobile-more-menu");
+      const mobileInfoModal = document.getElementById("mobile-info-modal");
+
+      mobileMoreBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isHidden = mobileMoreMenu.classList.contains("hidden");
+        mobileMoreMenu.classList.toggle("hidden", !isHidden);
+        mobileMoreBtn.setAttribute("aria-expanded", String(isHidden));
       });
 
-      clearSearchBtn.addEventListener("click", () => clearSearchFilter(true));
+      document.querySelectorAll(".mobile-view-option").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.mobileViewMode = btn.getAttribute("data-mobile-view");
+          mobileMoreMenu.classList.add("hidden");
+          mobileMoreBtn.setAttribute("aria-expanded", "false");
+          renderFinder();
+        });
+      });
 
+      document.getElementById("btn-mobile-folder-info").addEventListener("click", () => {
+        mobileMoreMenu.classList.add("hidden");
+        mobileMoreBtn.setAttribute("aria-expanded", "false");
+        const folder = getCurrentFolderNode();
+        const count = (folder.children || []).length;
+        document.getElementById("mobile-info-icon").innerHTML = getMiniFolderSVG(false, 42);
+        document.getElementById("mobile-info-title").textContent = folder.name || "reSEARCH";
+        document.getElementById("mobile-info-subtitle").textContent = `Folder · ${count} item${count === 1 ? "" : "s"} · ${formatMobileDate(folder.modified)}`;
+        document.getElementById("mobile-info-notes").textContent = folder.notes || "";
+        mobileInfoModal.classList.remove("hidden");
+        mobileInfoModal.classList.add("flex");
+      });
+
+      document.getElementById("btn-mobile-info-close").addEventListener("click", () => {
+        mobileInfoModal.classList.add("hidden");
+        mobileInfoModal.classList.remove("flex");
+      });
+
+      mobileInfoModal.addEventListener("click", (e) => {
+        if (e.target === mobileInfoModal) {
+          mobileInfoModal.classList.add("hidden");
+          mobileInfoModal.classList.remove("flex");
+        }
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!mobileMoreMenu.classList.contains("hidden") && !mobileMoreMenu.contains(e.target) && !mobileMoreBtn.contains(e.target)) {
+          mobileMoreMenu.classList.add("hidden");
+          mobileMoreBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+
+      // Desktop View Mode Switcher ('icons' | 'list' | 'columns')
       document.querySelectorAll(".view-mode-btn").forEach(btn => {
         btn.addEventListener("click", () => {
-          const mode = btn.getAttribute("data-view-mode");
-          state.viewMode = mode;
+          state.viewMode = btn.getAttribute("data-view-mode");
           document.querySelectorAll(".view-mode-btn").forEach(b => {
-            const active = b.getAttribute("data-view-mode") === mode;
-            b.classList.toggle("liquid-pill-active", active);
-            b.classList.toggle("text-white", active);
-            b.classList.toggle("text-white/60", !active);
-            b.classList.toggle("border-transparent", !active);
+            const isActive = b.getAttribute("data-view-mode") === state.viewMode;
+            b.classList.toggle("liquid-pill-active", isActive);
+            b.classList.toggle("text-white", isActive);
+            b.classList.toggle("text-white/60", !isActive);
           });
           renderFinder();
         });
       });
 
+      // Desktop Traffic Light Controls
+      const finderWin = document.getElementById("window-finder");
+
       document.getElementById("btn-traffic-close").addEventListener("click", () => {
+        closeQuickLook();
         clearSearchFilter(false);
         selectNode("root");
-        showToast("Returned to reSEARCH Root");
+        showToast("Returned to reSEARCH root directory");
       });
 
       document.getElementById("btn-traffic-min").addEventListener("click", () => {
         closeQuickLook();
         clearSearchFilter(true);
-        showToast("View Cleared");
+        showToast("Cleared active filters & Quick Look");
       });
 
       document.getElementById("btn-traffic-max").addEventListener("click", () => {
-        const win = document.getElementById("window-finder");
-        const expanded = win.classList.toggle("expanded-window");
-        showToast(expanded ? "Expanded Finder Viewport" : "Standard Finder Viewport");
+        finderWin.classList.toggle("expanded-window");
+        const expanded = finderWin.classList.contains("expanded-window");
+        showToast(expanded ? "Expanded Finder window" : "Standard Finder window");
       });
 
-      window.addEventListener("keydown", (e) => {
-        const isInputFocused = document.activeElement === searchInput;
-
-        if ((e.metaKey || e.ctrlKey) && (e.key.toLowerCase() === "k" || e.key.toLowerCase() === "f")) {
-          e.preventDefault();
-          searchInput.focus();
-          searchInput.select();
-          return;
-        }
+      // Global Keyboard Shortcuts (Spacebar Quick Look, Esc, Arrow Navigation)
+      document.addEventListener("keydown", (e) => {
+        const tag = document.activeElement?.tagName;
+        const isTyping = tag === "INPUT" || tag === "TEXTAREA";
+        const isQlOpen = !qlModal.classList.contains("hidden");
 
         if (e.key === "Escape") {
-          if (!qlModal.classList.contains("hidden")) {
+          if (isQlOpen) {
             closeQuickLook();
-            return;
-          }
-          if (state.searchQuery) {
+          } else if (state.searchQuery) {
             clearSearchFilter(true);
-            searchInput.blur();
-            return;
-          }
-        }
-
-        if (isInputFocused) return;
-
-        if (e.code === "Space") {
-          e.preventDefault();
-          if (qlModal.classList.contains("hidden")) {
-            if (NODE_MAP[state.selectedNodeId]?.type === "file") {
-              openQuickLook(state.selectedNodeId);
-            }
-          } else {
-            closeQuickLook();
           }
           return;
         }
 
-        const isQlOpen = !qlModal.classList.contains("hidden");
-        if (isQlOpen) {
-          if (e.key === "ArrowRight") stepQuickLook(1);
-          if (e.key === "ArrowLeft") stepQuickLook(-1);
-        } else {
-          const parentId = PARENT_MAP[state.selectedNodeId];
-          const siblings = parentId ? (NODE_MAP[parentId]?.children || []) : [];
-          const idx = siblings.findIndex(s => s.id === state.selectedNodeId);
-          if (e.key === "ArrowDown" && idx >= 0 && idx < siblings.length - 1) {
+        if (isTyping) return;
+
+        if (e.code === "Space") {
+          const sel = NODE_MAP[state.selectedNodeId];
+          if (isQlOpen) {
             e.preventDefault();
-            selectNode(siblings[idx + 1].id);
-          } else if (e.key === "ArrowUp" && idx > 0) {
+            closeQuickLook();
+          } else if (sel && sel.type === "file") {
             e.preventDefault();
-            selectNode(siblings[idx - 1].id);
-          } else if (e.key === "ArrowLeft" && parentId && parentId !== "root") {
-            e.preventDefault();
-            selectNode(parentId);
-          } else if (e.key === "ArrowRight" && NODE_MAP[state.selectedNodeId]?.type === "folder") {
-            const firstChild = NODE_MAP[state.selectedNodeId].children?.[0];
-            if (firstChild) {
-              e.preventDefault();
-              selectNode(firstChild.id);
-            }
+            openQuickLook(sel.id);
           }
+          return;
+        }
+
+        if (isQlOpen) {
+          if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            stepQuickLook(-1);
+          } else if (e.key === "ArrowRight") {
+            e.preventDefault();
+            stepQuickLook(1);
+          }
+          return;
+        }
+
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+          const folder = getCurrentFolderNode();
+          const siblings = folder.children || [];
+          if (!siblings.length) return;
+          const idx = siblings.findIndex(item => item.id === state.selectedNodeId);
+          const delta = e.key === "ArrowDown" ? 1 : -1;
+          const nextIdx = idx === -1 ? 0 : (idx + delta + siblings.length) % siblings.length;
+          e.preventDefault();
+          selectNode(siblings[nextIdx].id);
         }
       });
 
       /* ======================================================================
-         12. INITIAL RENDER
+         11. INITIAL RENDER & RESPONSIVE BREAKPOINT SYNC
          ====================================================================== */
+      window.addEventListener("resize", () => {
+        const nowMobile = isMobileViewport();
+        if (nowMobile !== state.wasMobile) {
+          state.wasMobile = nowMobile;
+          renderFinder();
+        }
+      });
+
       window.addEventListener("load", () => {
         renderFinder();
       });
+
+      function escapeAttr(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+      }
+
+      window.handleArchiveImgFallback = function (imgEl) {
+        if (!imgEl) return;
+        const parent = imgEl.parentElement;
+        if (!parent) return;
+        imgEl.onerror = null;
+
+        const ext = imgEl.getAttribute("data-ext") || "FILE";
+        if (imgEl.getAttribute("data-compact") === "1") {
+          const iconSize = Number(imgEl.getAttribute("data-icon-size") || 30);
+          parent.innerHTML = getFileIconSVG(ext, iconSize);
+          return;
+        }
+
+        const wrapper = document.createElement("div");
+        wrapper.className = "flex flex-col items-center justify-center p-4 text-center";
+        wrapper.innerHTML = getFileIconSVG(ext, 42);
+
+        const nameEl = document.createElement("span");
+        nameEl.className = "mt-2 font-mono-tech text-[11px] text-white/75 break-all";
+        nameEl.textContent = imgEl.getAttribute("data-name") || "";
+
+        const metaEl = document.createElement("span");
+        metaEl.className = "text-[10px] text-white/40 mt-0.5";
+        metaEl.textContent = `${imgEl.getAttribute("data-kind") || ""} · ${imgEl.getAttribute("data-size") || ""}`;
+
+        wrapper.appendChild(nameEl);
+        wrapper.appendChild(metaEl);
+        parent.innerHTML = "";
+        parent.appendChild(wrapper);
+      };
     })();
   </script>
 </body>
