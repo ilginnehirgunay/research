@@ -62,6 +62,7 @@
        PITCH-BLACK VIEWPORT & MACOS 27 LIQUID GLASS FINDER WINDOW
        ========================================================================== */
     #desktop-viewport {
+      position: relative;
       width: 100vw;
       height: 100vh;
       background-color: #000000;
@@ -72,8 +73,22 @@
       overflow: hidden;
     }
 
+    #desktop-logo-wallpaper {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 220vmax;
+      height: 220vmax;
+      transform: translate(-50%, -50%) rotate(15deg);
+      transform-origin: center center;
+      opacity: 0.30;
+      pointer-events: none;
+      z-index: 0;
+    }
+
     #window-finder {
       position: relative;
+      z-index: 10;
       width: min(1140px, 92vw);
       height: min(690px, 88vh);
       background: linear-gradient(180deg, #222225 0%, #1B1B1D 100%);
@@ -209,6 +224,20 @@
 </head>
 <body>
   <div id="desktop-viewport">
+    <!-- Tiled, Twisted (Half-Width Shifted) & 15deg Rotated Desktop Logo Wallpaper -->
+    <div id="desktop-logo-wallpaper" aria-hidden="true">
+      <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Tile Width = 933.9 + 36.3 = 970.2px | 2-Row Height = 2 * (100 + 36.3) = 272.6px | Row 2 Shift = 933.9 / 2 = 466.95px -->
+          <pattern id="research-logoset-tiles" width="970.2" height="272.6" patternUnits="userSpaceOnUse">
+            <image href="./misc/research-logoset.svg" x="0" y="0" width="933.9" height="100" />
+            <image href="./misc/research-logoset.svg" x="466.95" y="136.3" width="933.9" height="100" />
+            <image href="./misc/research-logoset.svg" x="-503.25" y="136.3" width="933.9" height="100" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#research-logoset-tiles)" />
+      </svg>
+    </div>
 
     <!-- ======================================================================
          1. CENTERED MACOS 27 FINDER WINDOW ("reSEARCH")
@@ -315,7 +344,7 @@
         <!-- Tier 2: Centered macOS Status Bar -->
         <div class="h-[23px] px-3.5 flex items-center justify-center">
           <div id="finder-path-meta" class="text-[11px] text-white/45 tracking-[0.005em] whitespace-nowrap">
-            9 items, 192.19 GB available
+            10 items, 192.19 GB available
           </div>
         </div>
       </footer>
@@ -335,14 +364,11 @@
               </button>
             </div>
             <span id="ql-window-title" class="text-[12.5px] font-semibold text-white/90 truncate">
-              Quick Look — bench_model11.blend
+              Quick Look
             </span>
           </div>
 
           <div class="flex items-center gap-2 shrink-0">
-            <button id="btn-ql-blueprint" class="liquid-pill px-3 py-1 rounded-full hover:bg-white/10 font-mono-tech text-[10.5px] text-white/85 transition-colors">
-              Paper / Blueprint
-            </button>
             <div class="liquid-pill flex items-center rounded-full p-0.5">
               <button id="btn-ql-prev" title="Previous File (←)" class="px-2.5 py-0.5 rounded-full hover:bg-white/10 text-[11px] text-white/85">‹ Prev</button>
               <button id="btn-ql-next" title="Next File (→)" class="px-2.5 py-0.5 rounded-full hover:bg-white/10 text-[11px] text-white/85">Next ›</button>
@@ -651,6 +677,16 @@
         "Tag/Untitled-2.png",
         "Tag/Untitled-4.png",
 
+        // --- TEAM ---
+        "Team/Benji.webp",
+        "Team/Cem.webp",
+        "Team/Eren.webp",
+        "Team/Gokce.webp",
+        "Team/Ilgin-Nehir.webp",
+        "Team/Tulca.webp",
+        "Team/Yagmur.webp",
+        "Team/Yigitcan.webp",
+
         // --- WORKSHOPS ---
         "Workshops/Background/background01.png",
         "Workshops/Background/background02.png",
@@ -747,7 +783,43 @@
         "Merch": "reSEARCH studio apparel & tee manufacturing archive: garment blueprint PDFs, Adobe Illustrator vector tech packs, custom font specimen packages (AOMono, SF Pro), and Turkish production reports.",
         "Multitool": "2-piece laser-cut stainless steel pocket multitool archive: CNC shop photography, 2024–2025 DWG/DXF laser-ready profiles, and engraved typography vectors.",
         "Tag": "Serialized stainless steel & acrylic keychain/tag archive: Blender material renders (glass, steel, red, water), SketchUp form studies, social export layouts, and laser-cut logo DXFs.",
+        "Team": "reSEARCH studio team members: Benji, Cem, Eren, Gokce, Ilgin Nehir, Tulca, Yagmur, and Yigitcan.",
         "Workshops": "Public DIY workshops archive: Flag-Apron hand-sewing & embroidery (.vp3/.saf) contest guides (EN/TR), modular rope Sling Bag CAD patterns (A3/A4), and workshop backdrop assets."
+      };
+
+      const TEAM_MEMBER_PROFILES = {
+        "Team/Benji.webp": {
+          role: "Founder and Creative Director.",
+          instagram: "https://www.instagram.com/benji/"
+        },
+        "Team/Gokce.webp": {
+          role: "Project Director.",
+          instagram: "https://www.instagram.com/gokcegurpinar/"
+        },
+        "Team/Ilgin-Nehir.webp": {
+          role: "Project Director and Lead Designer.",
+          instagram: "https://www.instagram.com/ilginnehirgunay/"
+        },
+        "Team/Eren.webp": {
+          role: "Filmmaker and Designer.",
+          instagram: "https://www.instagram.com/eren0_o/"
+        },
+        "Team/Cem.webp": {
+          role: "Industrial Designer.",
+          instagram: "https://www.instagram.com/cemuyal/"
+        },
+        "Team/Tulca.webp": {
+          role: "Industrial Designer.",
+          instagram: "https://www.instagram.com/tlcszr/"
+        },
+        "Team/Yigitcan.webp": {
+          role: "Copywriter.",
+          instagram: "https://www.instagram.com/yigitcanngenc/"
+        },
+        "Team/Yagmur.webp": {
+          role: "Designer.",
+          instagram: "https://www.instagram.com/iamyagmurgenc/"
+        }
       };
 
       const EXT_KIND_MAP = {
@@ -764,6 +836,7 @@
         JPG: "JPEG Image",
         JPEG: "JPEG Image",
         PNG: "PNG Raster Image",
+        WEBP: "WebP Image",
         GIF: "Animated GIF Reference",
         MP4: "MPEG-4 Video",
         OBJ: "Wavefront 3D Geometry",
@@ -811,6 +884,7 @@
           "Merch": [2023, 8],
           "Multitool": [2024, 8],
           "Tag": [2023, 9],
+          "Team": [2024, 1],
           "Workshops": [2024, 3]
         };
         const [yr, mo] = domainBase[domain] || [2023, 7];
@@ -841,6 +915,7 @@
           JPG: [1.1, 5.4, "MB"],
           JPEG: [1.2, 5.8, "MB"],
           PNG: [0.8, 4.9, "MB"],
+          WEBP: [0.2, 1.4, "MB"],
           GIF: [1.4, 6.2, "MB"],
           MP4: [8.5, 42.0, "MB"],
           OBJ: [1.6, 11.4, "MB"],
@@ -866,23 +941,16 @@
         const revMatch = fileName.match(/(?:model|drawing|export|slide|setup|tee|logo|still|f)(\d{1,4})/i);
         const iteration = revMatch ? `REV ${revMatch[1].padStart(2, "0")}` : `${ext} ASSET`;
 
-        let schematicType = "meeting_doc";
         let dimensions = "Archive Asset · 1:1 Scale";
         let material = EXT_KIND_MAP[ext] || `${ext} File`;
-        let interactiveParam = null;
         let notes = `Archived asset inside reSEARCH › ${parts.slice(0, -1).join(" › ")}.`;
+        let notesHTML = null;
 
         if (domain === "Bench") {
           const isLock = /lock|hinge|chain/i.test(relPath);
           const isSlice = /slice|paslanmaz|kesim|alt_lamalar|ara_tasiyicilar|orta_tasiyicilar/i.test(relPath);
-          schematicType = isLock ? "hinge_kinematics" : (isSlice ? "bench_slice" : "bench_orthographic");
           dimensions = isSlice ? "1480 × 420 × 435 mm · 3.0mm Slices" : "1480 × 420 × 435 mm (48mm Stowed)";
           material = "Brushed 304 Stainless Steel / CNC Birch";
-          if (["BLEND", "SKP", "DWG", "DXF", "STL"].includes(ext)) {
-            interactiveParam = isLock
-              ? { label: "Hinge Lock Angle", min: 0, max: 90, defaultVal: 46, unit: "°" }
-              : { label: "Bench Slice Deployment", min: 0, max: 100, defaultVal: 78, unit: "%" };
-          }
           notes = isSlice
             ? "Laser-cut 304 stainless steel bench slice geometry ('paslanmaz kesim' / 'ara taşıyıcılar'), verifying kerf clearances, locking slots, and longitudinal stiffener ribs."
             : isLock
@@ -890,18 +958,13 @@
               : `Iterative 3D/2D study (${fileName}) for the articulated reSEARCH Bench, tracking flat-pack fold geometry and slice spacing.`;
         } else if (domain === "Chair") {
           const is18mm = /18mm|cutting|kesim/i.test(relPath);
-          schematicType = is18mm ? "cnc_joinery" : "rocker_arc";
           dimensions = is18mm ? "1220 × 2440 × 18.0 mm Sheet" : "640 × 820 × 745 mm · R = 1140 mm";
           material = "18mm CNC Birch Plywood + Hardwax Oil";
-          if (["BLEND", "SKP", "DWG", "DXF"].includes(ext)) {
-            interactiveParam = { label: "Rocking Skid Pitch", min: -14, max: 18, defaultVal: 5, unit: "°" };
-          }
           notes = is18mm
             ? "18mm CNC router nesting & finger-mortise cut sheet (Ilgın Nehir Günay) with dog-bone corner reliefs for tool-free interlocking assembly."
             : `Ergonomic rocking chair geometry and form iteration (${fileName}) calibrating rocker arc curvature and lumbar backrest angle.`;
         } else if (domain === "Coffee table") {
           const is9mm = /9mm|sehpa|kesim/i.test(relPath);
-          schematicType = is9mm ? "cnc_joinery" : "coffee_table";
           dimensions = is9mm ? "1220 × 2440 × 9.0 mm Sheet" : "1100 × 680 × 310 mm Low Table";
           material = "9mm CNC Plywood Interlocking Ribs";
           notes = is9mm
@@ -909,7 +972,6 @@
             : `Volumetric and structural study (${fileName}) for the low-profile reSEARCH coffee table ('Sehpa') paired with the rocking chair.`;
         } else if (domain === "Launch booth") {
           const isBanner = /80x240|250x240|500x240|banner/i.test(relPath);
-          schematicType = isBanner ? "booth_banner" : "booth_plan";
           if (/80x240/i.test(relPath)) dimensions = "800 × 2400 mm Vertical Banner";
           else if (/250x240/i.test(relPath)) dimensions = "2500 × 2400 mm Exhibition Wall";
           else if (/500x240/i.test(relPath)) dimensions = "5000 × 2400 mm Main Backdrop";
@@ -919,38 +981,34 @@
             ? `Large-format graphic production layout (${fileName}) calibrated to the Istanbul Modern exhibition grid (80×240 / 250×240 / 500×240 cm).`
             : `Istanbul Modern launch spatial setup ('reveal_setup' / 'Steel Waves') documenting lighting rigs, plinth placement, and visitor flow.`;
         } else if (domain === "Meetings") {
-          const isBenchProto = /bench|lock|seesaw|prototype|still/i.test(relPath);
-          schematicType = isBenchProto ? "bench_orthographic" : "meeting_doc";
           dimensions = `Session ${modDate}`;
           material = "R&D Documentation / Shoot Contact Sheet";
           notes = `Chronological studio milestone (${modDate}) capturing mindmaps, prototype tear-downs, photo contact sheets, and presentation reviews.`;
         } else if (domain === "Merch") {
           const isFont = ext === "OTF";
-          schematicType = isFont ? "font_specimen" : "garment_techpack";
           dimensions = isFont ? "OpenType OTF · Latin Extended" : "Chest: 64.0 cm · Length: 71.0 cm";
           material = isFont ? "reSEARCH Typographic System" : "Heavyweight Cotton + Screenprint Film";
-          if (!isFont && ["AI", "PDF", "PNG"].includes(ext)) {
-            interactiveParam = { label: "Chest Width Grade", min: 56, max: 68, defaultVal: 64, unit: " cm" };
-          }
           notes = isFont
             ? `Production font asset (${fileName}) bundled in 'reSEARCH Tee Manufacturing' for technical neck labels and schematic chest prints.`
             : `Garment blueprint & screenprint production artwork (${fileName}) detailing schematic print placement and manufacturing tolerances.`;
         } else if (domain === "Multitool") {
-          schematicType = "multitool_cad";
           dimensions = "94.0 × 28.0 × 4.2 mm · 2-Piece Laser";
           material = "Laser-Cut 304/17-4 PH Stainless Steel";
-          if (["DWG", "DXF", "PDF"].includes(ext)) {
-            interactiveParam = { label: "Pivot Arm Angle", min: 0, max: 180, defaultVal: 135, unit: "°" };
-          }
           notes = `Laser-ready 2-piece stainless steel pocket multitool CAD (${fileName}) integrating hex driver cutouts, wrench flats, and engraved markings.`;
         } else if (domain === "Tag") {
-          schematicType = "tag_dieline";
           dimensions = "54.0 × 30.0 × 0.9 mm · Ø4.2 Eyelet";
           material = /glass/i.test(fileName) ? "Cast Acrylic / Glass Shader" : "Brushed 304 Stainless Steel";
           notes = `Serialized reSEARCH keychain & identification tag asset (${fileName}) covering laser-cut DXF dielines and Blender material studies.`;
+        } else if (domain === "Team") {
+          const member = TEAM_MEMBER_PROFILES[relPath];
+          dimensions = "Team Portrait · WebP";
+          material = "reSEARCH Studio";
+          if (member) {
+            notes = `${member.role} Instagram (${member.instagram})`;
+            notesHTML = `${member.role} <a href="${member.instagram}" target="_blank" rel="noopener noreferrer" class="text-[#4DA3FF] hover:underline font-medium">Instagram</a>`;
+          }
         } else if (domain === "Workshops") {
           const isSling = /sling bag|bag01/i.test(relPath);
-          schematicType = isSling ? "sling_bag_pattern" : "flag_apron_pattern";
           dimensions = isSling ? "A3 / A4 Printable Pattern Sheets" : "F1–F4 Modular Flag-Apron Grid";
           material = isSling ? "Ripstop Nylon + Modular Rope Strap" : "Upcycled Cotton + Machine Embroidery";
           notes = isSling
@@ -967,9 +1025,8 @@
           dimensions,
           material,
           iteration,
-          schematicType,
-          interactiveParam,
-          notes
+          notes,
+          notesHTML
         };
       }
 
@@ -1081,16 +1138,8 @@
         viewMode: "columns",          // 'columns' | 'list' | 'icons'
         searchQuery: "",
         folderHistory: INITIAL_FOLDER_HISTORY.length ? INITIAL_FOLDER_HISTORY : ["root"],
-        folderHistoryIndex: Math.max(0, INITIAL_FOLDER_HISTORY.length - 1),
-        qlBlueprintInvert: false,
-        interactiveValues: {}
+        folderHistoryIndex: Math.max(0, INITIAL_FOLDER_HISTORY.length - 1)
       };
-
-      ALL_FILES.forEach(f => {
-        if (f.interactiveParam) {
-          state.interactiveValues[f.id] = f.interactiveParam.defaultVal;
-        }
-      });
 
       function getSelectedPathIds() {
         return PATH_MAP[state.selectedNodeId] || ["root"];
@@ -1106,7 +1155,7 @@
       }
 
       /* ======================================================================
-         4. GITHUB PAGES REAL-ASSET LOADER & ARCHITECTURAL SVG GENERATOR
+         4. GITHUB PAGES REAL-ASSET LOADER (NO VECTOR PLACEHOLDERS)
          ====================================================================== */
       const REPO_ASSET_CACHE = new Map();
 
@@ -1134,18 +1183,16 @@
           });
       }
 
-      function buildAssetViewportHTML(file, lightPaper = false, slotId = "viewport") {
+      function buildAssetViewportHTML(file, slotId = "viewport") {
         const url = getRepoFileUrl(file.relPath);
-        const fallbackSVG = generateTechnicalSchematicSVG(file, lightPaper);
-        const imageExts = ["JPG", "JPEG", "PNG", "GIF"];
+        const imageExts = ["JPG", "JPEG", "PNG", "WEBP", "GIF"];
 
         if (imageExts.includes(file.ext)) {
           return `
             <div class="w-full h-full relative flex items-center justify-center bg-[#121316]">
               <img src="${url}" alt="${file.name}" loading="lazy"
                 class="w-full h-full object-contain"
-                onerror="this.style.display='none'; if (this.nextElementSibling) this.nextElementSibling.style.display='block';" />
-              <div style="display:none" class="w-full h-full">${fallbackSVG}</div>
+                onerror="this.style.display='none';" />
             </div>
           `;
         }
@@ -1155,177 +1202,17 @@
             <div class="w-full h-full relative flex items-center justify-center bg-black">
               <video src="${url}" controls playsinline preload="metadata"
                 class="w-full h-full object-contain"
-                onerror="this.style.display='none'; if (this.nextElementSibling) this.nextElementSibling.style.display='block';"></video>
-              <div style="display:none" class="w-full h-full">${fallbackSVG}</div>
+                onerror="this.style.display='none';"></video>
             </div>
           `;
         }
 
         return `
-          <div id="${slotId}" class="w-full h-full">
-            ${fallbackSVG}
+          <div id="${slotId}" class="w-full h-full flex flex-col items-center justify-center bg-[#121316] p-4 text-center">
+            ${getFileIconSVG(file.ext, 42)}
+            <div class="mt-2 text-[11.5px] font-medium text-white/75 truncate max-w-[90%]">${file.name}</div>
+            <div class="font-mono-tech text-[10px] text-white/40 mt-0.5">${file.kind}</div>
           </div>
-        `;
-      }
-
-      function generateTechnicalSchematicSVG(file, lightPaper = false) {
-        const bg = lightPaper ? "#FAFAFA" : "#121316";
-        const gridMajor = lightPaper ? "rgba(0, 0, 0, 0.06)" : "rgba(255, 255, 255, 0.065)";
-        const gridMinor = lightPaper ? "rgba(0, 0, 0, 0.025)" : "rgba(255, 255, 255, 0.025)";
-        const strokeMain = lightPaper ? "#141414" : "#EAEAEF";
-        const strokeSec = lightPaper ? "#52525B" : "#8E8E98";
-        const accent = lightPaper ? "#0066CC" : "#4DA3FF";
-        const warn = lightPaper ? "#D97706" : "#FBBF24";
-        const paramVal = state.interactiveValues[file.id] ?? (file.interactiveParam ? file.interactiveParam.defaultVal : 45);
-        const type = file.schematicType || "meeting_doc";
-
-        let geometrySVG = "";
-
-        if (type === "bench_orthographic" || type === "bench_slice") {
-          const deployRatio = Math.max(0.08, Math.min(1, paramVal / 100));
-          const totalWidth = 140 + deployRatio * 300;
-          const startX = 320 - totalWidth / 2;
-          const sliceCount = 15;
-          const step = totalWidth / (sliceCount - 1);
-          let slats = "";
-          for (let i = 0; i < sliceCount; i++) {
-            const sx = (startX + i * step).toFixed(1);
-            const isMajor = i === 0 || i === sliceCount - 1 || i === Math.floor(sliceCount / 2);
-            slats += `<rect x="${sx}" y="112" width="5" height="126" rx="1" fill="${isMajor ? accent : "none"}" fill-opacity="${isMajor ? "0.22" : "0"}" stroke="${isMajor ? accent : strokeMain}" stroke-width="${isMajor ? "1.4" : "1.1"}"/>`;
-          }
-          geometrySVG = `
-            <line x1="60" y1="252" x2="580" y2="252" stroke="${strokeSec}" stroke-width="0.9" stroke-dasharray="4 4"/>
-            <line x1="${startX.toFixed(1)}" y1="150" x2="${(startX + totalWidth).toFixed(1)}" y2="150" stroke="${accent}" stroke-width="1.5"/>
-            <line x1="${startX.toFixed(1)}" y1="212" x2="${(startX + totalWidth).toFixed(1)}" y2="212" stroke="${accent}" stroke-width="1.5"/>
-            ${slats}
-            <line x1="${startX.toFixed(1)}" y1="90" x2="${(startX + totalWidth).toFixed(1)}" y2="90" stroke="${accent}" stroke-width="1"/>
-            <line x1="${startX.toFixed(1)}" y1="84" x2="${startX.toFixed(1)}" y2="96" stroke="${accent}" stroke-width="1"/>
-            <line x1="${(startX + totalWidth).toFixed(1)}" y1="84" x2="${(startX + totalWidth).toFixed(1)}" y2="96" stroke="${accent}" stroke-width="1"/>
-            <text x="320" y="82" text-anchor="middle" fill="${accent}" font-family="monospace" font-size="10">SPAN: ${Math.round(48 + deployRatio * 1432)} mm (${Math.round(deployRatio * 100)}% DEPLOYED)</text>
-          `;
-        } else if (type === "hinge_kinematics") {
-          const rad = (paramVal * Math.PI) / 180;
-          const armLen = 135;
-          const ax = 300 + Math.cos(-rad) * armLen;
-          const ay = 195 + Math.sin(-rad) * armLen;
-          geometrySVG = `
-            <line x1="140" y1="195" x2="300" y2="195" stroke="${strokeMain}" stroke-width="5" stroke-linecap="round"/>
-            <line x1="300" y1="195" x2="${ax.toFixed(1)}" y2="${ay.toFixed(1)}" stroke="${accent}" stroke-width="5" stroke-linecap="round"/>
-            <path d="M 348 195 A 48 48 0 0 0 ${(300 + Math.cos(-rad) * 48).toFixed(1)} ${(195 + Math.sin(-rad) * 48).toFixed(1)}" fill="none" stroke="${warn}" stroke-width="1.4" stroke-dasharray="3 2"/>
-            <circle cx="300" cy="195" r="11" fill="${bg}" stroke="${strokeMain}" stroke-width="2"/>
-            <circle cx="300" cy="195" r="4" fill="${accent}"/>
-            <circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="5" fill="${accent}"/>
-            <text x="362" y="182" fill="${warn}" font-family="monospace" font-size="10.5">θ = ${paramVal}° OVER-CENTER LOCK</text>
-          `;
-        } else if (type === "rocker_arc") {
-          geometrySVG = `
-            <line x1="90" y1="264" x2="550" y2="264" stroke="${strokeSec}" stroke-width="1" stroke-dasharray="4 4"/>
-            <g transform="rotate(${paramVal} 320 245)">
-              <path d="M 195 232 Q 320 278 445 230" fill="none" stroke="${accent}" stroke-width="3.5" stroke-linecap="round"/>
-              <path d="M 245 246 L 265 162 L 385 174 L 365 246" fill="none" stroke="${strokeMain}" stroke-width="2.2" stroke-linejoin="round"/>
-              <path d="M 265 162 L 236 86 L 254 84 L 284 164" fill="none" stroke="${strokeMain}" stroke-width="2"/>
-              <line x1="256" y1="132" x2="392" y2="142" stroke="${strokeSec}" stroke-width="1.8"/>
-              <circle cx="265" cy="162" r="3.5" fill="${accent}"/>
-              <circle cx="385" cy="174" r="3.5" fill="${accent}"/>
-            </g>
-            <text x="320" y="286" text-anchor="middle" fill="${strokeSec}" font-family="monospace" font-size="10">SKID ARC R = 1140 mm · PITCH ${paramVal}°</text>
-          `;
-        } else if (type === "cnc_joinery" || type === "coffee_table") {
-          geometrySVG = `
-            <rect x="115" y="72" width="410" height="205" rx="3" fill="none" stroke="${strokeSec}" stroke-width="1.2" stroke-dasharray="5 3"/>
-            <rect x="135" y="92" width="175" height="72" rx="4" fill="none" stroke="${strokeMain}" stroke-width="1.6"/>
-            <path d="M 175 92 V 114 H 185 V 92 M 255 92 V 114 H 265 V 92" fill="none" stroke="${accent}" stroke-width="1.4"/>
-            <rect x="330" y="92" width="175" height="72" rx="4" fill="none" stroke="${strokeMain}" stroke-width="1.6"/>
-            <rect x="135" y="182" width="370" height="74" rx="6" fill="none" stroke="${accent}" stroke-width="1.6"/>
-            <circle cx="175" cy="114" r="2.2" fill="${warn}"/>
-            <circle cx="185" cy="114" r="2.2" fill="${warn}"/>
-            <text x="320" y="62" text-anchor="middle" fill="${accent}" font-family="monospace" font-size="10">CNC NESTING SHEET · DOG-BONE RELIEF Ø3.2 mm</text>
-          `;
-        } else if (type === "booth_banner" || type === "booth_plan") {
-          geometrySVG = `
-            <rect x="125" y="68" width="390" height="210" fill="none" stroke="${strokeSec}" stroke-width="1.2"/>
-            <rect x="148" y="88" width="68" height="170" fill="${accent}" fill-opacity="0.12" stroke="${accent}" stroke-width="1.5"/>
-            <rect x="232" y="88" width="132" height="170" fill="none" stroke="${strokeMain}" stroke-width="1.6"/>
-            <rect x="380" y="88" width="112" height="170" fill="none" stroke="${strokeMain}" stroke-width="1.6"/>
-            <line x1="125" y1="258" x2="515" y2="258" stroke="${strokeMain}" stroke-width="2"/>
-            <text x="182" y="176" text-anchor="middle" fill="${accent}" font-family="monospace" font-size="9.5">80×240</text>
-            <text x="298" y="176" text-anchor="middle" fill="${strokeMain}" font-family="monospace" font-size="9.5">250×240</text>
-            <text x="436" y="176" text-anchor="middle" fill="${strokeMain}" font-family="monospace" font-size="9.5">500×240</text>
-          `;
-        } else if (type === "garment_techpack" || type === "font_specimen") {
-          const chestHalf = 52 + ((paramVal - 56) / 12) * 28;
-          geometrySVG = `
-            <path d="M ${(320 - chestHalf - 36).toFixed(1)} 115 L ${(320 - chestHalf).toFixed(1)} 90 L 292 82 Q 320 98 348 82 L ${(320 + chestHalf).toFixed(1)} 90 L ${(320 + chestHalf + 36).toFixed(1)} 115 L ${(320 + chestHalf + 22).toFixed(1)} 148 L ${(320 + chestHalf).toFixed(1)} 136 V 262 H ${(320 - chestHalf).toFixed(1)} V 136 L ${(320 - chestHalf - 22).toFixed(1)} 148 Z"
-              fill="none" stroke="${strokeMain}" stroke-width="1.8" stroke-linejoin="round"/>
-            <line x1="${(320 - chestHalf).toFixed(1)}" y1="158" x2="${(320 + chestHalf).toFixed(1)}" y2="158" stroke="${accent}" stroke-width="1.3" stroke-dasharray="4 3"/>
-            <rect x="284" y="172" width="72" height="44" fill="${accent}" fill-opacity="0.14" stroke="${accent}" stroke-width="1"/>
-            <text x="320" y="198" text-anchor="middle" fill="${accent}" font-family="monospace" font-size="9.5">reSEARCH</text>
-            <text x="320" y="282" text-anchor="middle" fill="${strokeSec}" font-family="monospace" font-size="10">CHEST GRADE: ${paramVal}.0 CM · SCREENPRINT SPEC</text>
-          `;
-        } else if (type === "multitool_cad") {
-          const armAngle = paramVal - 135;
-          geometrySVG = `
-            <rect x="175" y="152" width="230" height="54" rx="27" fill="none" stroke="${strokeMain}" stroke-width="2"/>
-            <polygon points="222,169 232,174 232,184 222,189 212,184 212,174" fill="none" stroke="${accent}" stroke-width="1.5"/>
-            <circle cx="268" cy="179" r="9" fill="none" stroke="${accent}" stroke-width="1.5"/>
-            <rect x="302" y="172" width="44" height="14" rx="7" fill="none" stroke="${strokeSec}" stroke-width="1.3"/>
-            <g transform="rotate(${armAngle} 378 179)">
-              <path d="M 378 167 L 482 171 L 494 179 L 482 187 L 378 191 Z" fill="${accent}" fill-opacity="0.16" stroke="${accent}" stroke-width="1.7"/>
-            </g>
-            <circle cx="378" cy="179" r="6" fill="${bg}" stroke="${strokeMain}" stroke-width="2"/>
-            <text x="320" y="246" text-anchor="middle" fill="${accent}" font-family="monospace" font-size="10">2-PIECE 304 STAINLESS · PIVOT ${paramVal}°</text>
-          `;
-        } else if (type === "tag_dieline") {
-          geometrySVG = `
-            <rect x="190" y="108" width="260" height="144" rx="22" fill="none" stroke="${strokeMain}" stroke-width="2"/>
-            <rect x="200" y="118" width="240" height="124" rx="16" fill="none" stroke="${strokeSec}" stroke-width="0.9" stroke-dasharray="3 3"/>
-            <circle cx="226" cy="180" r="13" fill="none" stroke="${accent}" stroke-width="2"/>
-            <text x="336" y="185" text-anchor="middle" fill="${strokeMain}" font-family="monospace" font-size="18" font-weight="bold" letter-spacing="2">reSEARCH</text>
-            <text x="320" y="276" text-anchor="middle" fill="${accent}" font-family="monospace" font-size="10">54.0 × 30.0 × 0.9 MM · Ø4.2 EYELET DIELINE</text>
-          `;
-        } else if (type === "sling_bag_pattern" || type === "flag_apron_pattern") {
-          geometrySVG = `
-            <polygon points="150,92 295,92 315,248 150,248" fill="none" stroke="${strokeMain}" stroke-width="1.8"/>
-            <polygon points="160,102 286,102 303,238 160,238" fill="none" stroke="${accent}" stroke-width="1.1" stroke-dasharray="4 3"/>
-            <rect x="342" y="92" width="148" height="156" rx="8" fill="none" stroke="${strokeMain}" stroke-width="1.8"/>
-            <path d="M 342 135 Q 416 175 490 135" fill="none" stroke="${warn}" stroke-width="1.6" stroke-dasharray="5 3"/>
-            <text x="228" y="176" text-anchor="middle" fill="${accent}" font-family="monospace" font-size="10">PANEL F1 · 10MM SEAM</text>
-            <text x="416" y="196" text-anchor="middle" fill="${strokeSec}" font-family="monospace" font-size="10">GUSSET / STRAP</text>
-          `;
-        } else {
-          geometrySVG = `
-            <rect x="145" y="74" width="350" height="206" rx="6" fill="none" stroke="${strokeMain}" stroke-width="1.6"/>
-            <line x1="145" y1="114" x2="495" y2="114" stroke="${strokeSec}" stroke-width="1"/>
-            <rect x="168" y="132" width="142" height="124" rx="3" fill="${accent}" fill-opacity="0.1" stroke="${accent}" stroke-width="1.2"/>
-            <line x1="330" y1="140" x2="472" y2="140" stroke="${strokeMain}" stroke-width="1.5"/>
-            <line x1="330" y1="162" x2="454" y2="162" stroke="${strokeSec}" stroke-width="1.2"/>
-            <line x1="330" y1="184" x2="466" y2="184" stroke="${strokeSec}" stroke-width="1.2"/>
-            <line x1="330" y1="206" x2="432" y2="206" stroke="${strokeSec}" stroke-width="1.2"/>
-            <text x="168" y="99" fill="${accent}" font-family="monospace" font-size="10">reSEARCH STUDIO ARCHIVE SHEET</text>
-          `;
-        }
-
-        return `
-          <svg viewBox="0 0 640 360" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <pattern id="cad-minor-${file.ext}" width="16" height="16" patternUnits="userSpaceOnUse">
-                <path d="M 16 0 L 0 0 0 16" fill="none" stroke="${gridMinor}" stroke-width="0.7"/>
-              </pattern>
-              <pattern id="cad-major-${file.ext}" width="80" height="80" patternUnits="userSpaceOnUse">
-                <rect width="80" height="80" fill="url(#cad-minor-${file.ext})"/>
-                <path d="M 80 0 L 0 0 0 80" fill="none" stroke="${gridMajor}" stroke-width="1"/>
-              </pattern>
-            </defs>
-            <rect width="640" height="360" fill="${bg}"/>
-            <rect width="640" height="360" fill="url(#cad-major-${file.ext})"/>
-            <rect x="14" y="14" width="612" height="332" fill="none" stroke="${strokeSec}" stroke-opacity="0.45" stroke-width="1"/>
-            ${geometrySVG}
-            <g transform="translate(24, 314)">
-              <text x="0" y="10" fill="${strokeSec}" font-family="monospace" font-size="9.5">${file.name}</text>
-              <text x="0" y="23" fill="${accent}" font-family="monospace" font-size="9">${file.dimensions} · ${file.iteration}</text>
-              <text x="592" y="23" text-anchor="end" fill="${strokeSec}" font-family="monospace" font-size="9">reSEARCH R&amp;D (2022–2025)</text>
-            </g>
-          </svg>
         `;
       }
 
@@ -1354,6 +1241,7 @@
           JPG: "#059669",
           JPEG: "#059669",
           PNG: "#10B981",
+          WEBP: "#0D9488",
           GIF: "#8B5CF6",
           MP4: "#4F46E5",
           OTF: "#3F3F46",
@@ -1581,9 +1469,21 @@
             <div class="w-full aspect-[16/9] max-h-[215px] rounded-xl border border-white/[0.1] overflow-hidden bg-[#121316] shrink-0">
               <div id="inspector-svg-container" class="w-full h-full">
                 ${buildAssetViewportHTML(node, false, "inspector-media-slot")}
+        // File Quick Look & Metadata Inspector
+        const wherePath = (PATH_MAP[node.id] || [])
+          .slice(0, -1)
+          .map(pid => NODE_MAP[pid]?.name)
+          .filter(Boolean)
+          .join(" › ");
+
+        return `
+          <div class="flex-1 flex flex-col min-w-0 overflow-y-auto mac-scroll bg-[#18181A] p-4">
+            <!-- Real Media Viewport -->
+            <div class="w-full aspect-[16/9] max-h-[215px] rounded-xl border border-white/[0.1] overflow-hidden bg-[#121316] shrink-0">
+              <div id="inspector-svg-container" class="w-full h-full">
+                ${buildAssetViewportHTML(node, "inspector-media-slot")}
               </div>
             </div>
-            ${sliderHTML}
 
             <!-- File Title & Quick Look Trigger -->
             <div class="mt-3.5 pb-3 border-b border-white/[0.08] flex items-start justify-between gap-2">
@@ -1639,7 +1539,7 @@
             <div class="pt-3">
               <div class="text-[10.5px] font-medium text-white/40 mb-1">Process Notes</div>
               <p class="text-[12px] leading-relaxed text-white/75 selectable-text">
-                ${node.notes}
+                ${node.notesHTML || node.notes}
               </p>
             </div>
           </div>
@@ -1671,18 +1571,6 @@
                 slot.innerHTML = `<iframe src="${url}#toolbar=0&navpanes=0" title="${node.name}" class="w-full h-full border-0 bg-white"></iframe>`;
               }
             }
-          });
-        }
-
-        const slider = document.getElementById("inspector-param-slider");
-        if (slider && node.type === "file") {
-          slider.addEventListener("input", (e) => {
-            const val = Number(e.target.value);
-            state.interactiveValues[node.id] = val;
-            const readout = document.getElementById("inspector-param-readout");
-            if (readout) readout.textContent = `${val}${node.interactiveParam.unit}`;
-            const svgWrap = document.getElementById("inspector-svg-container");
-            if (svgWrap) svgWrap.innerHTML = generateTechnicalSchematicSVG(node, false);
           });
         }
       }
@@ -1985,7 +1873,7 @@
               <div data-icon-node="${item.id}"
                 class="p-2.5 rounded-xl border transition-all cursor-default flex flex-col select-none ${isSel ? "border-[#0A60FF] bg-[#0A60FF]/15 ring-1 ring-[#0A60FF]" : "border-white/[0.08] bg-[#222225] hover:border-white/20"}">
                 <div class="w-full aspect-[16/10] rounded-lg border border-white/[0.08] overflow-hidden mb-2 bg-[#121316]">
-                  ${buildAssetViewportHTML(item, false, `icon-slot-${item.id}`)}
+                  ${buildAssetViewportHTML(item, `icon-slot-${item.id}`)}
                 </div>
                 <div class="flex items-center justify-between gap-1 font-mono-tech text-[10px] text-white/40">
                   <span>${item.ext}</span>
@@ -2051,24 +1939,11 @@
         const body = document.getElementById("ql-window-body");
         const parentFolder = NODE_MAP[PARENT_MAP[file.id]];
 
-        const sliderHTML = file.interactiveParam ? `
-          <div class="px-4 py-2.5 bg-[#202023] border-t border-white/[0.08] flex items-center justify-between gap-4 shrink-0">
-            <span class="font-mono-tech text-[11px] uppercase text-white/60">
-              ${file.interactiveParam.label}:
-              <strong id="ql-param-readout" class="text-[#4DA3FF]">${state.interactiveValues[file.id]}${file.interactiveParam.unit}</strong>
-            </span>
-            <input id="ql-param-slider" type="range"
-              min="${file.interactiveParam.min}" max="${file.interactiveParam.max}" value="${state.interactiveValues[file.id]}"
-              class="w-44 accent-[#0A60FF] cursor-pointer" />
-          </div>
-        ` : "";
-
         body.innerHTML = `
           <div class="flex-1 flex flex-col min-w-0 bg-[#121316] border-b md:border-b-0 md:border-r border-white/[0.08]">
             <div id="ql-svg-viewport" class="flex-1 p-4 flex items-center justify-center overflow-hidden">
-              ${buildAssetViewportHTML(file, state.qlBlueprintInvert, "ql-media-slot")}
+              ${buildAssetViewportHTML(file, "ql-media-slot")}
             </div>
-            ${sliderHTML}
           </div>
 
           <div class="w-full md:w-[300px] shrink-0 p-4 overflow-y-auto mac-scroll bg-[#1A1A1C] flex flex-col justify-between">
@@ -2113,7 +1988,7 @@
 
               <div class="border-t border-white/[0.08] pt-3">
                 <div class="text-[10.5px] text-white/40 mb-1">Process Notes</div>
-                <p class="text-[12.5px] leading-relaxed text-white/75 selectable-text">${file.notes}</p>
+                <p class="text-[12.5px] leading-relaxed text-white/75 selectable-text">${file.notesHTML || file.notes}</p>
               </div>
             </div>
 
@@ -2123,17 +1998,6 @@
             </div>
           </div>
         `;
-
-        const qlSlider = document.getElementById("ql-param-slider");
-        if (qlSlider) {
-          qlSlider.addEventListener("input", (e) => {
-            const val = Number(e.target.value);
-            state.interactiveValues[file.id] = val;
-            document.getElementById("ql-param-readout").textContent = `${val}${file.interactiveParam.unit}`;
-            document.getElementById("ql-svg-viewport").innerHTML = buildAssetViewportHTML(file, state.qlBlueprintInvert, "ql-media-slot");
-            renderFinder();
-          });
-        }
 
         probeRepoFile(file.relPath, (url) => {
           const rawLink = document.getElementById("btn-ql-raw-link");
@@ -2150,12 +2014,6 @@
       document.getElementById("btn-ql-close").addEventListener("click", closeQuickLook);
       qlModal.addEventListener("click", (e) => {
         if (e.target === qlModal) closeQuickLook();
-      });
-
-      document.getElementById("btn-ql-blueprint").addEventListener("click", () => {
-        state.qlBlueprintInvert = !state.qlBlueprintInvert;
-        const file = NODE_MAP[state.selectedNodeId]?.type === "file" ? NODE_MAP[state.selectedNodeId] : ALL_FILES[0];
-        renderQuickLookContent(file);
       });
 
       function stepQuickLook(delta) {
